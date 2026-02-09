@@ -1,0 +1,333 @@
+{
+    "lab_id": "anthropic",
+    "lab_name": "Anthropic",
+    "evaluation_date": "2026-02-09",
+    "evaluator": "automated_updated",
+    "documents_analyzed": [
+        "core_views_on_ai_safety.md",
+        "responsible_scaling_policy.md"
+    ],
+    "overall_score": 3.2,
+    "category_scores": {
+        "organizational_governance": 3.25,
+        "technical_alignment": 3.21,
+        "capability_resource": 3.0
+    },
+    "dimension_scores": {
+        "trustworthy_command": {
+            "score": 3,
+            "confidence": 0.75,
+            "reasoning": "RSP formally approved by board. Changes require board approval consulting Long Term Benefit Trust. Clear governance for safety decisions.",
+            "evidence": [
+                "Anthropic's RSP has been formally approved by its board and changes must be approved by the board following consultations with the Long Term Benefit Trust."
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Board-approved safety framework",
+                "LTBT involvement",
+                "Procedural safeguards"
+            ],
+            "gaps": [
+                "Internal governance details"
+            ]
+        },
+        "research_closure": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "Explicit non-publication of capabilities research. RSP requires evaluations before training.",
+            "evidence": [
+                "We generally don't publish this kind of work because we do not wish to advance the rate of AI capabilities progress."
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Explicit capabilities non-publication",
+                "Responsible training commitment"
+            ],
+            "gaps": []
+        },
+        "operational_security": {
+            "score": 3,
+            "confidence": 0.65,
+            "reasoning": "ASL-3 requires 'unusually strong security requirements.' Security explicitly tied to ASL levels.",
+            "evidence": [
+                "ASL-3 measures include stricter standards... unusually strong security requirements"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Security tied to capability levels",
+                "ASL-specific security requirements"
+            ],
+            "gaps": [
+                "Specific security protocols"
+            ]
+        },
+        "common_good_commitment": {
+            "score": 4,
+            "confidence": 0.8,
+            "reasoning": "RSP explicitly designed to pause if safety cannot be ensured. Commitment to halt training if scaling outstrips safety.",
+            "evidence": [
+                "The ASL system implicitly requires us to temporarily pause training of more powerful models if our AI scaling outstrips our ability to comply with the necessary safety procedures."
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Pause commitment",
+                "Safety-first scaling",
+                "Existential risk framing"
+            ],
+            "gaps": []
+        },
+        "distributional_shift": {
+            "score": 2,
+            "confidence": 0.6,
+            "reasoning": "Mentioned in Core Views but not RSP focus.",
+            "evidence": [
+                "We are working on techniques to trace a model's outputs back to the training data"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Explicit research on generalization"
+            ],
+            "gaps": [
+                "OOD detection specifics"
+            ]
+        },
+        "first_critical_try": {
+            "score": 4,
+            "confidence": 0.8,
+            "reasoning": "ASL system is explicitly designed for first critical try. Must demonstrate safety BEFORE reaching next ASL level. Pause mechanism built in.",
+            "evidence": [
+                "ASL-4 measures aren't yet written (our commitment is to write them before we reach ASL-3)"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Pre-emptive safety requirements",
+                "Must write safety measures before reaching capability",
+                "Pause mechanism"
+            ],
+            "gaps": []
+        },
+        "inner_alignment": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "Situational awareness and mesa-optimization explicit concerns in Core Views. Interpretability addresses inner alignment.",
+            "evidence": [
+                "We are especially interested in how AI systems behave when they are 'situationally aware'"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Mesa-optimization awareness",
+                "Situational awareness research"
+            ],
+            "gaps": [
+                "Detection methods at scale"
+            ]
+        },
+        "outer_alignment": {
+            "score": 3,
+            "confidence": 0.75,
+            "reasoning": "Constitutional AI directly addresses specification. RLHF improvements central.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Constitutional AI",
+                "RLHF research"
+            ],
+            "gaps": []
+        },
+        "interpretability_gap": {
+            "score": 4,
+            "confidence": 0.85,
+            "reasoning": "World-leading mechanistic interpretability. ASL-4 may REQUIRE interpretability for safety assurance.",
+            "evidence": [
+                "ASL-4 measures... may require methods of assurance that are unsolved research problems today, such as using interpretability methods to demonstrate mechanistically that a model is unlikely to engage in certain catastrophic behaviors."
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Interpretability as ASL-4 requirement",
+                "Transformer Circuits",
+                "Superposition research"
+            ],
+            "gaps": []
+        },
+        "reward_hacking": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "Constitutional AI and automated red-teaming address gaming.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Constitutional AI",
+                "Automated red-teaming"
+            ],
+            "gaps": []
+        },
+        "corrigibility": {
+            "score": 3,
+            "confidence": 0.65,
+            "reasoning": "ASL system is designed for pause capability. Process-oriented learning related.",
+            "evidence": [
+                "The ASL system implicitly requires us to temporarily pause training"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Pause mechanism",
+                "Process-oriented learning"
+            ],
+            "gaps": [
+                "Direct corrigibility research"
+            ]
+        },
+        "deceptive_alignment": {
+            "score": 4,
+            "confidence": 0.8,
+            "reasoning": "Deceptive alignment is central concern. Recognition would be 'most valuable' outcome of interpretability. Honey-pot testing.",
+            "evidence": [
+                "we think one of the most valuable things interpretability research could produce is the ability to recognize whether a model is deceptively aligned"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Deception as priority",
+                "Honey-pot testing",
+                "Interpretability for deception detection"
+            ],
+            "gaps": []
+        },
+        "eliciting_latent_knowledge": {
+            "score": 3,
+            "confidence": 0.65,
+            "reasoning": "Interpretability for 'reading minds' of models is ELK-related.",
+            "evidence": [
+                "by 'reading the minds' of models"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Related interpretability research"
+            ],
+            "gaps": [
+                "Direct ELK publication"
+            ]
+        },
+        "scalable_oversight": {
+            "score": 4,
+            "confidence": 0.8,
+            "reasoning": "Constitutional AI is novel scalable oversight technique. Debate, RLAIF. Core to Anthropic's approach.",
+            "evidence": [
+                "we need to magnify a small amount of high-quality human supervision into a large amount of high-quality AI supervision"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Constitutional AI",
+                "AI-AI debate",
+                "Automated red-teaming",
+                "RLAIF"
+            ],
+            "gaps": []
+        },
+        "value_complexity": {
+            "score": 2,
+            "confidence": 0.55,
+            "reasoning": "Constitutional AI approach addresses value learning but not deep philosophy.",
+            "evidence": [
+                "language models already learn a lot about human values during pretraining"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Pretraining value learning acknowledgment"
+            ],
+            "gaps": [
+                "Value extrapolation",
+                "Philosophical depth"
+            ]
+        },
+        "sharp_left_turn": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "ASL framework designed for capability jumps. Must prepare for ASL-4 before reaching ASL-3.",
+            "evidence": [
+                "Many of our most serious safety concerns might only arise with near-human-level systems"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "ASL framework for capability jumps",
+                "Pre-emptive preparation"
+            ],
+            "gaps": []
+        },
+        "power_seeking": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "Explicit power-seeking concern. Autonomous capabilities evaluation in RSP.",
+            "evidence": [
+                "sycophancy and a stated desire for power",
+                "systems that show low-level autonomous capabilities"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Power-seeking concern",
+                "Autonomy evaluation in ASL"
+            ],
+            "gaps": []
+        },
+        "manipulation_persuasion": {
+            "score": 3,
+            "confidence": 0.65,
+            "reasoning": "Deception and manipulation mentioned. Red-teaming evaluates.",
+            "evidence": [
+                "to successfully deceive people"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Deception concern",
+                "Red-teaming"
+            ],
+            "gaps": [
+                "Systematic persuasion evaluation"
+            ]
+        },
+        "alignment_mindset": {
+            "score": 4,
+            "confidence": 0.85,
+            "reasoning": "Founded by alignment researchers. RSP is unprecedented commitment. Working with ARC Evals.",
+            "evidence": [
+                "We thank ARC Evals for their key insights and expertise... their leadership in originating the broader Responsible Scaling Policy framework"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Alignment researcher founders",
+                "RSP leadership",
+                "ARC Evals collaboration"
+            ],
+            "gaps": []
+        },
+        "resource_adequacy": {
+            "score": 3,
+            "confidence": 0.75,
+            "reasoning": "Well-funded, significant safety research team. Frontier model capacity.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Large safety team",
+                "Frontier model access"
+            ],
+            "gaps": [
+                "Public resource allocation data"
+            ]
+        },
+        "deployment_caution": {
+            "score": 4,
+            "confidence": 0.85,
+            "reasoning": "ASL-3 commitment: not to deploy if ANY meaningful catastrophic risk found. World-class red-teaming required.",
+            "evidence": [
+                "commitment not to deploy ASL-3 models if they show any meaningful catastrophic misuse risk under adversarial testing by world-class red-teamers"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Zero tolerance for catastrophic risk at ASL-3",
+                "World-class red-teaming",
+                "Pre-deployment requirements"
+            ],
+            "gaps": []
+        }
+    },
+    "notes": "Updated evaluation with RSP significantly increases scores. ASL framework provides concrete commitment mechanism. Anthropic leads on most technical alignment dimensions. RSP represents industry-leading safety commitment with built-in pause mechanism."
+}

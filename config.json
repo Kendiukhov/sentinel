@@ -1,0 +1,33 @@
+{
+    "llm": {
+        "provider": "openai",
+        "model": "gpt-4-turbo-preview",
+        "temperature": 0.3,
+        "max_tokens": 4096
+    },
+    "paths": {
+        "project_root": ".",
+        "framework_dir": "framework",
+        "data_dir": "data",
+        "labs_dir": "data/labs",
+        "evaluations_dir": "data/evaluations",
+        "output_dir": "output"
+    },
+    "analysis": {
+        "use_llm": true,
+        "require_consensus": false,
+        "min_confidence": 0.5,
+        "critical_dimensions": [
+            "distributional_shift",
+            "first_critical_try",
+            "inner_alignment",
+            "deceptive_alignment",
+            "sharp_left_turn",
+            "trustworthy_command",
+            "alignment_mindset"
+        ],
+        "critical_weight": 1.5
+    },
+    "debug": false,
+    "verbose": false
+}

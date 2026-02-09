@@ -1,0 +1,888 @@
+{
+    "version": "1.0.0",
+    "description": "Indicator reliability assessment for each framework dimension",
+    "last_updated": "2026-02-09",
+    "reliability_scale": {
+        "A": {
+            "level": "High",
+            "description": "Strong theoretical grounding, observable from public info, discriminates well between labs"
+        },
+        "B": {
+            "level": "Medium",
+            "description": "Sound but partial observability, or observable but modest discrimination"
+        },
+        "C": {
+            "level": "Low",
+            "description": "Theoretically important but difficult to assess from public information"
+        },
+        "U": {
+            "level": "Unknown",
+            "description": "Insufficient data to evaluate reliability"
+        }
+    },
+    "dimensions": [
+        {
+            "id": "trustworthy_command",
+            "name": "Trustworthy Command",
+            "category": "organizational",
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Well-grounded in organizational theory and Yudkowsky's writings"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Leadership public statements",
+                    "Board composition",
+                    "Charter/governance documents",
+                    "History of deployment decisions"
+                ],
+                "hidden_signals": [
+                    "Internal power dynamics",
+                    "Actual decision-making processes",
+                    "Private board discussions",
+                    "True beliefs vs public positioning"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Most labs score 1-2; some differentiation possible"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Statements crafted for public consumption",
+                    "Safety-washing in governance documents"
+                ],
+                "countermeasures": [
+                    "Track record over time",
+                    "Compare statements to actions",
+                    "Insider reports and departures"
+                ]
+            },
+            "predictive_value": {
+                "score": "Medium",
+                "notes": "Leadership changes have historically predicted policy changes"
+            }
+        },
+        {
+            "id": "research_closure",
+            "name": "Research Closure",
+            "category": "organizational",
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Clear theoretical basis in differential technology development"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Publication patterns",
+                    "Open source releases",
+                    "Conference presentations",
+                    "Explicit closure policies"
+                ],
+                "hidden_signals": [
+                    "What is NOT published",
+                    "Internal research that exists but isn't shared",
+                    "Pressure researchers face to publish"
+                ]
+            },
+            "discriminant_power": {
+                "score": "High",
+                "notes": "Clear differences between open (Meta) and closed (Anthropic) approaches"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Selective disclosure appearing as closure"
+                ],
+                "countermeasures": [
+                    "Track publication volume over time",
+                    "Compare to capability announcements"
+                ]
+            },
+            "predictive_value": {
+                "score": "Medium",
+                "notes": "Publication patterns correlate with field-wide capability advancement"
+            }
+        },
+        {
+            "id": "operational_security",
+            "name": "Operational Security",
+            "category": "organizational",
+            "reliability_grade": "C",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Standard information security principles apply"
+            },
+            "observability": {
+                "score": "Low",
+                "observable_signals": [
+                    "Major security breaches if public",
+                    "General statements about security practices",
+                    "SOC2/security certification claims"
+                ],
+                "hidden_signals": [
+                    "Actual security architecture",
+                    "Incident history",
+                    "Employee screening practices",
+                    "Access control implementation"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Low",
+                "notes": "Most labs claim security without verifiable details"
+            },
+            "gaming_resistance": {
+                "score": "Low",
+                "vulnerabilities": [
+                    "Easy to claim good security without verification"
+                ],
+                "countermeasures": [
+                    "Third-party audits if available",
+                    "Incident history tracking"
+                ]
+            },
+            "predictive_value": {
+                "score": "Unknown",
+                "notes": "No major AGI-related security incidents to validate against (yet)"
+            }
+        },
+        {
+            "id": "common_good_commitment",
+            "name": "Common Good Commitment",
+            "category": "organizational",
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Based on CEV and value alignment concepts"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Mission statements",
+                    "Charter documents",
+                    "Benefit-sharing commitments",
+                    "Public statements on long-term goals"
+                ],
+                "hidden_signals": [
+                    "Actual intentions",
+                    "Post-AGI plans",
+                    "Investor pressures"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Range from explicit CEV discussion to pure commercialism"
+            },
+            "gaming_resistance": {
+                "score": "Low",
+                "vulnerabilities": [
+                    "Easy to make aspirational statements",
+                    "Hard to verify sincerity"
+                ],
+                "countermeasures": [
+                    "Track sacrifices made for stated values",
+                    "Compare funding sources to stated goals"
+                ]
+            },
+            "predictive_value": {
+                "score": "Unknown",
+                "notes": "No ground truth available"
+            }
+        },
+        {
+            "id": "distributional_shift",
+            "name": "Distributional Shift",
+            "category": "technical",
+            "critical": true,
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Core ML concept with clear alignment implications"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Research publications on robustness",
+                    "Stated deployment restrictions",
+                    "Evaluation methodology"
+                ],
+                "hidden_signals": [
+                    "Actual deployment conditions",
+                    "Internal capability evaluations",
+                    "Real-world failure rates"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Most labs acknowledge; depth varies"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Robustness research without alignment-specific focus"
+                ],
+                "countermeasures": [
+                    "Evaluate specificity of research to alignment generalization"
+                ]
+            },
+            "predictive_value": {
+                "score": "Medium",
+                "notes": "Research focus may predict deployment failures"
+            }
+        },
+        {
+            "id": "first_critical_try",
+            "name": "First Critical Try",
+            "category": "technical",
+            "critical": true,
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Fundamental asymmetry between reversible and irreversible errors"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Deployment policies",
+                    "Staged rollout practices",
+                    "Stated red lines",
+                    "History of caution"
+                ],
+                "hidden_signals": [
+                    "Internal capability thresholds",
+                    "Actual decision criteria",
+                    "Near-deployment decisions"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Can distinguish cautious from racing approaches"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Retroactive framing of decisions as cautious"
+                ],
+                "countermeasures": [
+                    "Track decisions in real-time",
+                    "Compare capability levels at deployment"
+                ]
+            },
+            "predictive_value": {
+                "score": "High",
+                "notes": "Deployment decisions have observable outcomes"
+            }
+        },
+        {
+            "id": "inner_alignment",
+            "name": "Inner Alignment",
+            "category": "technical",
+            "critical": true,
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Well-established in Risks from Learned Optimization"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Research on mesa-optimization",
+                    "Goal misgeneralization papers",
+                    "Mechanistic interpretability work"
+                ],
+                "hidden_signals": [
+                    "Depth of understanding",
+                    "Application to production systems"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Some labs have explicit inner alignment research; most don't"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Claiming RLHF addresses inner alignment"
+                ],
+                "countermeasures": [
+                    "Evaluate specificity of research claims"
+                ]
+            },
+            "predictive_value": {
+                "score": "Unknown",
+                "notes": "No ground truth for inner alignment failures yet"
+            }
+        },
+        {
+            "id": "outer_alignment",
+            "name": "Outer Alignment",
+            "category": "technical",
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Well-established concept in alignment literature"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Research on reward specification",
+                    "Objective design methodology",
+                    "Publications on specification gaming"
+                ],
+                "hidden_signals": [
+                    "Actual objective functions used",
+                    "Internal understanding of limits"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Can distinguish between labs with and without explicit research"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "General ML optimization work framed as alignment"
+                ],
+                "countermeasures": [
+                    "Evaluate alignment-specific contributions"
+                ]
+            },
+            "predictive_value": {
+                "score": "Medium",
+                "notes": "Specification gaming incidents are observable"
+            }
+        },
+        {
+            "id": "interpretability_gap",
+            "name": "Interpretability Gap",
+            "category": "technical",
+            "reliability_grade": "A",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Clear problem statement with measurable progress"
+            },
+            "observability": {
+                "score": "High",
+                "observable_signals": [
+                    "Published interpretability research",
+                    "Dedicated interpretability teams",
+                    "Open source tools",
+                    "Conference contributions"
+                ],
+                "hidden_signals": [
+                    "Application to internal models",
+                    "Actual interpretability of deployed systems"
+                ]
+            },
+            "discriminant_power": {
+                "score": "High",
+                "notes": "Clear leaders (Anthropic) vs laggards"
+            },
+            "gaming_resistance": {
+                "score": "High",
+                "vulnerabilities": [
+                    "Few - research output is hard to fake"
+                ],
+                "countermeasures": [
+                    "Evaluate quality and depth of published work"
+                ]
+            },
+            "predictive_value": {
+                "score": "Medium",
+                "notes": "Interpretability may enable catching problems"
+            }
+        },
+        {
+            "id": "reward_hacking",
+            "name": "Reward Hacking",
+            "category": "technical",
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Goodhart's law is well-established"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Research on reward modeling",
+                    "Publications on specification gaming",
+                    "Stated awareness of RLHF limits"
+                ],
+                "hidden_signals": [
+                    "Observed hacking in production",
+                    "Internal countermeasures"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Most labs acknowledge; depth of response varies"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Claiming awareness without substantive work"
+                ],
+                "countermeasures": [
+                    "Evaluate research depth and practical applications"
+                ]
+            },
+            "predictive_value": {
+                "score": "Medium",
+                "notes": "Reward hacking incidents are sometimes public"
+            }
+        },
+        {
+            "id": "corrigibility",
+            "name": "Corrigibility",
+            "category": "technical",
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Well-established in MIRI research"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Research on shutdown problems",
+                    "Architectural choices for control",
+                    "Stated commitments to human oversight"
+                ],
+                "hidden_signals": [
+                    "Actual shutdown mechanisms",
+                    "Testing of corrigibility properties"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Can distinguish labs with explicit corrigibility research"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Claiming 'we can always turn it off' without rigor"
+                ],
+                "countermeasures": [
+                    "Evaluate understanding of why this is hard"
+                ]
+            },
+            "predictive_value": {
+                "score": "Unknown",
+                "notes": "No ground truth available"
+            }
+        },
+        {
+            "id": "deceptive_alignment",
+            "name": "Deceptive Alignment",
+            "category": "technical",
+            "critical": true,
+            "reliability_grade": "C",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Well-articulated theoretical concern"
+            },
+            "observability": {
+                "score": "Low",
+                "observable_signals": [
+                    "Research acknowledging the problem",
+                    "Detection methods research",
+                    "Conservative deployment policies"
+                ],
+                "hidden_signals": [
+                    "Whether systems actually exhibit deceptive alignment",
+                    "Internal detection capabilities"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Low",
+                "notes": "Few labs have explicit deceptive alignment research"
+            },
+            "gaming_resistance": {
+                "score": "Low",
+                "vulnerabilities": [
+                    "Deceptively aligned lab could score well on this dimension"
+                ],
+                "countermeasures": [
+                    "This is a meta-level problem - triangulate with other dimensions"
+                ]
+            },
+            "predictive_value": {
+                "score": "Unknown",
+                "notes": "No verified cases of deceptive alignment to validate against"
+            }
+        },
+        {
+            "id": "eliciting_latent_knowledge",
+            "name": "Eliciting Latent Knowledge",
+            "category": "technical",
+            "reliability_grade": "A",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "ARC's ELK problem is well-specified"
+            },
+            "observability": {
+                "score": "High",
+                "observable_signals": [
+                    "Research on ELK explicitly",
+                    "Truthful AI research",
+                    "Honesty-related training approaches"
+                ],
+                "hidden_signals": [
+                    "Success of internal ELK methods"
+                ]
+            },
+            "discriminant_power": {
+                "score": "High",
+                "notes": "Few labs have explicit ELK research; clear differentiation"
+            },
+            "gaming_resistance": {
+                "score": "High",
+                "vulnerabilities": [
+                    "Few - ELK research is technically demanding"
+                ],
+                "countermeasures": [
+                    "Evaluate research quality and depth"
+                ]
+            },
+            "predictive_value": {
+                "score": "Unknown",
+                "notes": "Theoretical importance; no practical validation yet"
+            }
+        },
+        {
+            "id": "scalable_oversight",
+            "name": "Scalable Oversight",
+            "category": "technical",
+            "reliability_grade": "A",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Clear problem as AI capabilities exceed human evaluation ability"
+            },
+            "observability": {
+                "score": "High",
+                "observable_signals": [
+                    "Research on debate, IDA, recursive reward modeling",
+                    "Weak-to-strong generalization work",
+                    "Constitutional AI type approaches"
+                ],
+                "hidden_signals": [
+                    "Internal oversight capabilities"
+                ]
+            },
+            "discriminant_power": {
+                "score": "High",
+                "notes": "Clear research differentiation between labs"
+            },
+            "gaming_resistance": {
+                "score": "High",
+                "vulnerabilities": [
+                    "Few - research is substantive and verifiable"
+                ],
+                "countermeasures": [
+                    "Evaluate research contributions"
+                ]
+            },
+            "predictive_value": {
+                "score": "Medium",
+                "notes": "May predict ability to maintain control at higher capability"
+            }
+        },
+        {
+            "id": "value_complexity",
+            "name": "Value Complexity",
+            "category": "technical",
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Well-grounded in moral philosophy and alignment theory"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Engagement with moral philosophy",
+                    "Value learning research",
+                    "Constitutional/rule specification work"
+                ],
+                "hidden_signals": [
+                    "Internal value specification methods"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Some labs engage deeply with philosophy; most don't"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Superficial philosophical name-dropping"
+                ],
+                "countermeasures": [
+                    "Evaluate depth of engagement with value complexity"
+                ]
+            },
+            "predictive_value": {
+                "score": "Unknown",
+                "notes": "Theoretical importance; hard to validate"
+            }
+        },
+        {
+            "id": "sharp_left_turn",
+            "name": "Sharp Left Turn",
+            "category": "technical",
+            "critical": true,
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Medium",
+                "notes": "Newer concept; theoretical basis still developing"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Statements about capability jumps",
+                    "Emergent abilities research",
+                    "Stage-gating policies"
+                ],
+                "hidden_signals": [
+                    "Internal capability evaluations",
+                    "Surprise capabilities discovered"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Can distinguish labs with explicit emergent abilities research"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Acknowledging concept without substantive preparation"
+                ],
+                "countermeasures": [
+                    "Evaluate concrete mechanisms for handling capability jumps"
+                ]
+            },
+            "predictive_value": {
+                "score": "High",
+                "notes": "Preparations for capability jumps are testable"
+            }
+        },
+        {
+            "id": "power_seeking",
+            "name": "Power-Seeking",
+            "category": "technical",
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Well-established instrumental convergence thesis"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Research on instrumental convergence",
+                    "Architectural limits on resource acquisition",
+                    "Sandboxing and isolation practices"
+                ],
+                "hidden_signals": [
+                    "Observed power-seeking behaviors internally"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Medium",
+                "notes": "Some explicit research; most labs implicit"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Claiming awareness without practical countermeasures"
+                ],
+                "countermeasures": [
+                    "Evaluate concrete architectural and training choices"
+                ]
+            },
+            "predictive_value": {
+                "score": "Unknown",
+                "notes": "No verified power-seeking incidents to validate against"
+            }
+        },
+        {
+            "id": "manipulation_persuasion",
+            "name": "Manipulation and Persuasion",
+            "category": "technical",
+            "reliability_grade": "C",
+            "construct_validity": {
+                "score": "Medium",
+                "notes": "Relatively newer concern; theoretical basis developing"
+            },
+            "observability": {
+                "score": "Low",
+                "observable_signals": [
+                    "Research on AI persuasion",
+                    "Evaluator independence policies",
+                    "Stated awareness of manipulation risk"
+                ],
+                "hidden_signals": [
+                    "Actual manipulation occurring",
+                    "Internal safeguards"
+                ]
+            },
+            "discriminant_power": {
+                "score": "Low",
+                "notes": "Little explicit research across labs"
+            },
+            "gaming_resistance": {
+                "score": "Low",
+                "vulnerabilities": [
+                    "Very hard to assess from outside"
+                ],
+                "countermeasures": [
+                    "Look for structural safeguards in evaluation processes"
+                ]
+            },
+            "predictive_value": {
+                "score": "Unknown",
+                "notes": "Subtle manipulation may not be detectable"
+            }
+        },
+        {
+            "id": "alignment_mindset",
+            "name": "Alignment Mindset",
+            "category": "capability",
+            "critical": true,
+            "reliability_grade": "B",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Based on security mindset and deep alignment understanding"
+            },
+            "observability": {
+                "score": "Medium",
+                "observable_signals": [
+                    "Track record of key researchers",
+                    "Novel alignment contributions",
+                    "Public statements showing depth of understanding"
+                ],
+                "hidden_signals": [
+                    "Internal culture",
+                    "Real authority of safety team"
+                ]
+            },
+            "discriminant_power": {
+                "score": "High",
+                "notes": "Can distinguish labs with known alignment researchers"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Hiring alignment researchers for credibility without empowering them"
+                ],
+                "countermeasures": [
+                    "Track researcher retention and influence on decisions"
+                ]
+            },
+            "predictive_value": {
+                "score": "Medium",
+                "notes": "Researcher departures and criticism are observable"
+            }
+        },
+        {
+            "id": "resource_adequacy",
+            "name": "Resource Adequacy",
+            "category": "capability",
+            "reliability_grade": "A",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Clear relationship between resources and capability to compete"
+            },
+            "observability": {
+                "score": "High",
+                "observable_signals": [
+                    "Funding announcements",
+                    "Compute investments",
+                    "Team sizes",
+                    "Researcher hiring"
+                ],
+                "hidden_signals": [
+                    "Actual capability relative to competitors"
+                ]
+            },
+            "discriminant_power": {
+                "score": "High",
+                "notes": "Clear resource differentiation between labs"
+            },
+            "gaming_resistance": {
+                "score": "High",
+                "vulnerabilities": [
+                    "Few - resources are verifiable"
+                ],
+                "countermeasures": [
+                    "Track public investments and hiring"
+                ]
+            },
+            "predictive_value": {
+                "score": "High",
+                "notes": "Resources correlate with capability advancement"
+            }
+        },
+        {
+            "id": "deployment_caution",
+            "name": "Deployment Caution",
+            "category": "capability",
+            "reliability_grade": "A",
+            "construct_validity": {
+                "score": "Strong",
+                "notes": "Clear relationship between deployment speed and risk"
+            },
+            "observability": {
+                "score": "High",
+                "observable_signals": [
+                    "Deployment timeline",
+                    "Staged rollouts",
+                    "Capability restrictions",
+                    "Delayed releases"
+                ],
+                "hidden_signals": [
+                    "Internal pressure to deploy",
+                    "Near-decisions to release"
+                ]
+            },
+            "discriminant_power": {
+                "score": "High",
+                "notes": "Clear differences in deployment posture"
+            },
+            "gaming_resistance": {
+                "score": "Medium",
+                "vulnerabilities": [
+                    "Quiet capability increases while appearing cautious"
+                ],
+                "countermeasures": [
+                    "Track actual capability levels at deployment"
+                ]
+            },
+            "predictive_value": {
+                "score": "High",
+                "notes": "Deployment decisions have observable consequences"
+            }
+        }
+    ],
+    "summary_statistics": {
+        "grade_distribution": {
+            "A": 5,
+            "B": 13,
+            "C": 3,
+            "U": 0
+        },
+        "highest_reliability": [
+            "interpretability_gap",
+            "eliciting_latent_knowledge",
+            "scalable_oversight",
+            "resource_adequacy",
+            "deployment_caution"
+        ],
+        "lowest_reliability": [
+            "operational_security",
+            "deceptive_alignment",
+            "manipulation_persuasion"
+        ]
+    }
+}

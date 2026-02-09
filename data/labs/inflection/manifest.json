@@ -1,0 +1,29 @@
+{
+    "lab_id": "inflection",
+    "lab_name": "Inflection AI",
+    "description": "AI company focused on personal AI assistant Pi",
+    "website": "https://inflection.ai",
+    "founded": 2022,
+    "headquarters": "Palo Alto, USA",
+    "documents": [
+        {
+            "id": "inflection_safety_framework",
+            "filename": "safety_framework.md",
+            "title": "Inflection AI Safety and Ethics Framework",
+            "doc_type": "safety_plan",
+            "source_url": "https://inflection.ai",
+            "date": "2024-03"
+        }
+    ],
+    "key_models": [
+        "Pi",
+        "Inflection-2.5"
+    ],
+    "safety_focus_areas": [
+        "Empathetic AI",
+        "Privacy protection",
+        "Content moderation",
+        "Ethics governance"
+    ],
+    "notes": "Underwent major reorganization in March 2024"
+}

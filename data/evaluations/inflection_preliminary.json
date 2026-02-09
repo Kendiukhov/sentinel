@@ -1,0 +1,268 @@
+{
+    "lab_id": "inflection",
+    "lab_name": "Inflection AI",
+    "evaluation_date": "2026-02-09",
+    "evaluator": "preliminary_automated",
+    "documents_analyzed": [
+        "safety_framework.md"
+    ],
+    "overall_score": 1.2,
+    "category_scores": {
+        "organizational_governance": 2.0,
+        "technical_alignment": 0.7,
+        "capability_resource": 1.3
+    },
+    "dimension_scores": {
+        "trustworthy_command": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Public benefit corporation with ethics team. Major reorganization in 2024 creates uncertainty.",
+            "evidence": [
+                "Ethics and compliance experts",
+                "Public benefit corporation"
+            ],
+            "red_flags": [
+                "Major 2024 reorganization",
+                "Founders departed"
+            ],
+            "green_flags": [
+                "PBC structure",
+                "Ethics oversight"
+            ],
+            "gaps": [
+                "Post-reorganization governance"
+            ]
+        },
+        "research_closure": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "No explicit publication policy.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Capabilities disclosure policy"
+            ]
+        },
+        "operational_security": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Encryption and internal controls mentioned.",
+            "evidence": [
+                "Encryption",
+                "Strict internal controls"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Data protection measures"
+            ],
+            "gaps": []
+        },
+        "common_good_commitment": {
+            "score": 2,
+            "confidence": 0.4,
+            "reasoning": "PBC structure suggests mission alignment. No explicit pause commitment.",
+            "evidence": [
+                "Public benefit corporation"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "PBC structure"
+            ],
+            "gaps": [
+                "Pause commitment",
+                "Existential risk consideration"
+            ]
+        },
+        "distributional_shift": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "OOD research"
+            ]
+        },
+        "first_critical_try": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Irreversibility awareness"
+            ]
+        },
+        "inner_alignment": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Inner alignment research"
+            ]
+        },
+        "outer_alignment": {
+            "score": 1,
+            "confidence": 0.4,
+            "reasoning": "Empathetic design focus but not specification alignment.",
+            "evidence": [
+                "Empathetic, helpful, safe design goal"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Safety in design goals"
+            ],
+            "gaps": []
+        },
+        "interpretability_gap": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "reward_hacking": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "corrigibility": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not explicitly addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "deceptive_alignment": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "eliciting_latent_knowledge": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "scalable_oversight": {
+            "score": 1,
+            "confidence": 0.4,
+            "reasoning": "Human oversight implied but not detailed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "value_complexity": {
+            "score": 1,
+            "confidence": 0.4,
+            "reasoning": "Empathetic AI focus touches on value understanding.",
+            "evidence": [
+                "Empathetic design"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Empathy focus"
+            ],
+            "gaps": []
+        },
+        "sharp_left_turn": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "power_seeking": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "manipulation_persuasion": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Content moderation and crisis prevention mentioned.",
+            "evidence": [
+                "Content moderation",
+                "Crisis prevention protocols"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Content policies"
+            ],
+            "gaps": []
+        },
+        "alignment_mindset": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Safety part of core design. Election accord signatory.",
+            "evidence": [
+                "Election safety accord"
+            ],
+            "red_flags": [
+                "Organizational instability"
+            ],
+            "green_flags": [
+                "Safety in design",
+                "Industry accords"
+            ],
+            "gaps": []
+        },
+        "resource_adequacy": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Major reorganization and staff loss to Microsoft.",
+            "evidence": [],
+            "red_flags": [
+                "Staff loss to Microsoft",
+                "Organizational changes"
+            ],
+            "green_flags": [],
+            "gaps": [
+                "Current safety resources"
+            ]
+        },
+        "deployment_caution": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Content moderation and terms of service.",
+            "evidence": [
+                "Content moderation",
+                "Terms of service"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Content policies"
+            ],
+            "gaps": []
+        }
+    },
+    "notes": "Inflection AI underwent major reorganization in March 2024 with founders departing to Microsoft. Limited public documentation on safety. PBC structure and ethics team are positives, but organizational stability is a significant concern. Primary focus is on empathetic consumer AI rather than advanced safety research."
+}

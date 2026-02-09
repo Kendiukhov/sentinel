@@ -1,0 +1,30 @@
+{
+    "lab_id": "stability",
+    "lab_name": "Stability AI",
+    "description": "Open-source generative AI company focused on image and multimodal models",
+    "website": "https://stability.ai",
+    "founded": 2020,
+    "headquarters": "London, UK",
+    "documents": [
+        {
+            "id": "stability_safety_framework",
+            "filename": "safety_framework.md",
+            "title": "Stability AI Safety Framework",
+            "doc_type": "safety_plan",
+            "source_url": "https://stability.ai/safety",
+            "date": "2025-02"
+        }
+    ],
+    "key_models": [
+        "Stable Diffusion",
+        "Stable Audio",
+        "Stable Video",
+        "Stable LM"
+    ],
+    "safety_focus_areas": [
+        "Child safety",
+        "Open source safety",
+        "Content moderation",
+        "Transparency"
+    ]
+}

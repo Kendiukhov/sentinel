@@ -1,0 +1,23 @@
+# AI Safety Plans Comparison - Python Dependencies
+
+# Core dependencies
+requests>=2.31.0
+
+# LLM providers
+openai>=1.12.0
+anthropic>=0.18.0
+
+# PDF parsing (Phase 2)
+# pymupdf>=1.23.0
+# pdfplumber>=0.10.0
+
+# API server (Phase 3)
+fastapi>=0.109.0
+uvicorn>=0.27.0
+
+# Testing (Phase 4)
+pytest>=8.0.0
+pytest-cov>=4.1.0
+
+# Optional utilities
+python-dotenv>=1.0.0

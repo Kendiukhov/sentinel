@@ -1,0 +1,384 @@
+{
+  "matrix": {
+    "labs": [
+      "anthropic",
+      "deepmind",
+      "meta",
+      "mistral",
+      "openai",
+      "xai"
+    ],
+    "dimensions": {
+      "trustworthy_command": {
+        "name": "Trustworthy Command",
+        "category": "organizational",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "research_closure": {
+        "name": "Research Closure",
+        "category": "organizational",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "operational_security": {
+        "name": "Operational Security",
+        "category": "organizational",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "common_good_commitment": {
+        "name": "Common Good Commitment",
+        "category": "organizational",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "distributional_shift": {
+        "name": "Distributional Shift",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "first_critical_try": {
+        "name": "First Critical Try",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "inner_alignment": {
+        "name": "Inner Alignment / Goal Misgeneralization",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "interpretability_gap": {
+        "name": "Interpretability Gap",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "reward_hacking": {
+        "name": "Reward Hacking / Goodhart",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "corrigibility": {
+        "name": "Corrigibility vs. Convergent Instrumentals",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "deceptive_alignment": {
+        "name": "Deceptive Alignment",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "outer_alignment": {
+        "name": "Outer Alignment / Objective Specification",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "eliciting_latent_knowledge": {
+        "name": "Eliciting Latent Knowledge (ELK)",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "scalable_oversight": {
+        "name": "Scalable Oversight",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "value_complexity": {
+        "name": "Value Complexity / Fragility",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "sharp_left_turn": {
+        "name": "Sharp Left Turn / Capability Jumps",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "power_seeking": {
+        "name": "Power-Seeking / Instrumental Convergence",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "manipulation_persuasion": {
+        "name": "Manipulation and Persuasion",
+        "category": "technical",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "alignment_mindset": {
+        "name": "Alignment Mindset",
+        "category": "capability",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "resource_adequacy": {
+        "name": "Resource Adequacy",
+        "category": "capability",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "deployment_caution": {
+        "name": "Deployment Caution",
+        "category": "capability",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      }
+    },
+    "categories": {
+      "organizational": {
+        "name": "Organizational & Governance Challenges",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "technical": {
+        "name": "Technical Alignment Problems",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      },
+      "capability": {
+        "name": "Capability & Resource Adequacy",
+        "scores": {
+          "anthropic": null,
+          "deepmind": null,
+          "meta": null,
+          "mistral": null,
+          "openai": null,
+          "xai": null
+        }
+      }
+    },
+    "overall": {
+      "anthropic": 3.2,
+      "deepmind": 2.4,
+      "meta": 1.6,
+      "mistral": 0.7,
+      "openai": 2.1,
+      "xai": 0.5
+    }
+  },
+  "overall": {
+    "rankings": [
+      {
+        "lab_id": "anthropic",
+        "lab_name": "Anthropic",
+        "overall_score": 3.2,
+        "category_scores": {
+          "organizational_governance": 3.25,
+          "technical_alignment": 3.21,
+          "capability_resource": 3.0
+        },
+        "rank": 1
+      },
+      {
+        "lab_id": "deepmind",
+        "lab_name": "Google DeepMind",
+        "overall_score": 2.4,
+        "category_scores": {
+          "organizational_governance": 2.75,
+          "technical_alignment": 2.21,
+          "capability_resource": 2.67
+        },
+        "rank": 2
+      },
+      {
+        "lab_id": "openai",
+        "lab_name": "OpenAI",
+        "overall_score": 2.1,
+        "category_scores": {
+          "organizational_governance": 2.25,
+          "technical_alignment": 1.93,
+          "capability_resource": 2.33
+        },
+        "rank": 3
+      },
+      {
+        "lab_id": "meta",
+        "lab_name": "Meta AI",
+        "overall_score": 1.6,
+        "category_scores": {
+          "organizational_governance": 1.5,
+          "technical_alignment": 1.43,
+          "capability_resource": 2.0
+        },
+        "rank": 4
+      },
+      {
+        "lab_id": "mistral",
+        "lab_name": "Mistral AI",
+        "overall_score": 0.7,
+        "category_scores": {
+          "organizational_governance": 0.75,
+          "technical_alignment": 0.57,
+          "capability_resource": 1.0
+        },
+        "rank": 5
+      },
+      {
+        "lab_id": "xai",
+        "lab_name": "xAI",
+        "overall_score": 0.5,
+        "category_scores": {
+          "organizational_governance": 0.5,
+          "technical_alignment": 0.5,
+          "capability_resource": 0.67
+        },
+        "rank": 6
+      }
+    ],
+    "average_score": 1.7499999999999998
+  },
+  "metadata": {
+    "export_date": "2026-02-09T22:24:36.143786",
+    "labs_count": 6
+  }
+}

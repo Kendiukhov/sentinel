@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Safety Plans Comparison - Standalone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0f1a;
+            --bg-secondary: #151c2e;
+            --bg-card: #1a2236;
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #2d3a54;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a2236 0%, #0a0f1a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .header .date {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .summary-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .summary-card .label {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .section-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1.5rem 0;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .rankings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .rankings-table th,
+        .rankings-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .rankings-table th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        .rankings-table tr:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .rankings-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .lab-name {
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .score-pill {
+            display: inline-block;
+            padding: 0.375rem 1rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .score-excellent {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+        }
+
+        .score-good {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+        }
+
+        .score-moderate {
+            background: rgba(234, 179, 8, 0.2);
+            color: #fde047;
+        }
+
+        .score-low {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+        }
+
+        .score-minimal {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        .dimension-matrix {
+            width: 100%;
+            overflow-x: auto;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            padding: 0.75rem 1rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .matrix-table th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        .matrix-table th:first-child {
+            text-align: left;
+            min-width: 200px;
+        }
+
+        .matrix-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .category-row {
+            background: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        .category-row td {
+            padding: 0.5rem 1rem !important;
+        }
+
+        .cell-score {
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 0.25rem;
+        }
+
+        .cell-4 {
+            background: rgba(99, 102, 241, 0.3);
+            color: #c7d2fe;
+        }
+
+        .cell-3 {
+            background: rgba(34, 197, 94, 0.3);
+            color: #bbf7d0;
+        }
+
+        .cell-2 {
+            background: rgba(234, 179, 8, 0.3);
+            color: #fef08a;
+        }
+
+        .cell-1 {
+            background: rgba(245, 158, 11, 0.3);
+            color: #fdba74;
+        }
+
+        .cell-0 {
+            background: rgba(239, 68, 68, 0.3);
+            color: #fecaca;
+        }
+
+        .critical-badge {
+            display: inline-block;
+            padding: 0.125rem 0.375rem;
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            border-radius: 4px;
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .key-findings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .finding-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .finding-card h4 {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .finding-card p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .summary-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <h1>AI Safety Plans Comparison</h1>
+        <p>Evaluating AI Labs Against the Hard Problems of Alignment</p>
+        <div class="date">February 2026 • Preliminary Assessment</div>
+    </header>
+
+    <div class="container">
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h3>Labs Evaluated</h3>
+                <div class="value">6</div>
+                <div class="label">Major AI Labs</div>
+            </div>
+            <div class="summary-card">
+                <h3>Dimensions</h3>
+                <div class="value">21</div>
+                <div class="label">Alignment Criteria</div>
+            </div>
+            <div class="summary-card">
+                <h3>Top Score</h3>
+                <div class="value">3.2</div>
+                <div class="label">Anthropic</div>
+            </div>
+            <div class="summary-card">
+                <h3>Industry Average</h3>
+                <div class="value">1.75</div>
+                <div class="label">Significant gaps</div>
+            </div>
+        </div>
+
+        <h2 class="section-header">Overall Rankings</h2>
+        <table class="rankings-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Lab</th>
+                    <th>Score</th>
+                    <th>Key Strength</th>
+                    <th>Key Gap</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="rank">1</td>
+                    <td class="lab-name">Anthropic</td>
+                    <td><span class="score-pill score-excellent">3.2/4.0</span></td>
+                    <td>RSP, Interpretability</td>
+                    <td>Value complexity</td>
+                </tr>
+                <tr>
+                    <td class="rank">2</td>
+                    <td class="lab-name">Google DeepMind</td>
+                    <td><span class="score-pill score-moderate">2.4/4.0</span></td>
+                    <td>AGI Safety Council</td>
+                    <td>ELK, Corrigibility</td>
+                </tr>
+                <tr>
+                    <td class="rank">3</td>
+                    <td class="lab-name">OpenAI</td>
+                    <td><span class="score-pill score-moderate">2.1/4.0</span></td>
+                    <td>Model Spec, RLHF</td>
+                    <td>Research transparency</td>
+                </tr>
+                <tr>
+                    <td class="rank">4</td>
+                    <td class="lab-name">Meta AI</td>
+                    <td><span class="score-pill score-low">1.6/4.0</span></td>
+                    <td>Resources</td>
+                    <td>Open-source limits control</td>
+                </tr>
+                <tr>
+                    <td class="rank">5</td>
+                    <td class="lab-name">Mistral AI</td>
+                    <td><span class="score-pill score-minimal">0.7/4.0</span></td>
+                    <td>EU compliance?</td>
+                    <td>No documentation</td>
+                </tr>
+                <tr>
+                    <td class="rank">6</td>
+                    <td class="lab-name">xAI</td>
+                    <td><span class="score-pill score-minimal">0.5/4.0</span></td>
+                    <td>Team pedigree</td>
+                    <td>No documentation</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-header">Key Findings</h2>
+        <div class="key-findings">
+            <div class="finding-card">
+                <h4>🔴 Critical Gap: Deceptive Alignment</h4>
+                <p>Only Anthropic has explicit research on detecting deceptive alignment — the most dangerous failure
+                    mode since deceptive AI would actively subvert other safety measures.</p>
+            </div>
+            <div class="finding-card">
+                <h4>📋 RSP Sets New Standard</h4>
+                <p>Anthropic's Responsible Scaling Policy includes unprecedented binding commitments: capability
+                    thresholds, pause mechanisms, and board oversight.</p>
+            </div>
+            <div class="finding-card">
+                <h4>⚖️ Open-Source Tradeoff</h4>
+                <p>Meta and Mistral's open-source approach inherently limits control-oriented dimensions. This is a
+                    strategic choice, not oversight.</p>
+            </div>
+            <div class="finding-card">
+                <h4>⚠️ Documentation Disparity</h4>
+                <p>2.7-point gap between top and bottom labs. xAI and Mistral have published essentially no safety
+                    documentation.</p>
+            </div>
+        </div>
+
+        <h2 class="section-header">Dimension Comparison Matrix</h2>
+        <div class="dimension-matrix">
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th>Dimension</th>
+                        <th>Anthropic</th>
+                        <th>DeepMind</th>
+                        <th>OpenAI</th>
+                        <th>Meta</th>
+                        <th>Mistral</th>
+                        <th>xAI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="category-row">
+                        <td colspan="7">Organizational & Governance</td>
+                    </tr>
+                    <tr>
+                        <td>Trustworthy Command <span class="critical-badge">Critical</span></td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                    </tr>
+                    <tr>
+                        <td>Research Closure</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                    <tr>
+                        <td>Operational Security</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                    <tr>
+                        <td>Common Good Commitment</td>
+                        <td class="cell-score cell-4">4</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                    </tr>
+
+                    <tr class="category-row">
+                        <td colspan="7">Technical Alignment</td>
+                    </tr>
+                    <tr>
+                        <td>Distributional Shift <span class="critical-badge">Critical</span></td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                    <tr>
+                        <td>First Critical Try <span class="critical-badge">Critical</span></td>
+                        <td class="cell-score cell-4">4</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                    <tr>
+                        <td>Inner Alignment <span class="critical-badge">Critical</span></td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                    <tr>
+                        <td>Outer Alignment</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                    <tr>
+                        <td>Interpretability</td>
+                        <td class="cell-score cell-4">4</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                    <tr>
+                        <td>Deceptive Alignment <span class="critical-badge">Critical</span></td>
+                        <td class="cell-score cell-4">4</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                    <tr>
+                        <td>Scalable Oversight</td>
+                        <td class="cell-score cell-4">4</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                    <tr>
+                        <td>Sharp Left Turn <span class="critical-badge">Critical</span></td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                    </tr>
+
+                    <tr class="category-row">
+                        <td colspan="7">Capability & Resources</td>
+                    </tr>
+                    <tr>
+                        <td>Alignment Mindset <span class="critical-badge">Critical</span></td>
+                        <td class="cell-score cell-4">4</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                    </tr>
+                    <tr>
+                        <td>Resource Adequacy</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-2">2</td>
+                    </tr>
+                    <tr>
+                        <td>Deployment Caution</td>
+                        <td class="cell-score cell-4">4</td>
+                        <td class="cell-score cell-3">3</td>
+                        <td class="cell-score cell-2">2</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-1">1</td>
+                        <td class="cell-score cell-0">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Based on the <strong>Hard Problems of Alignment</strong> framework</p>
+            <p style="margin-top: 0.5rem;">Scores reflect publicly available documentation. Labs may have internal
+                practices not captured here.</p>
+            <p style="margin-top: 1rem;">
+                <a href="contribute.html">Contribute Evidence</a> •
+                <a href="../framework/FRAMEWORK.md">View Framework</a> •
+                <a href="../reports/executive_summary.md">Executive Summary</a>
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

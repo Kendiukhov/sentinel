@@ -1,0 +1,262 @@
+{
+    "lab_id": "xai",
+    "lab_name": "xAI",
+    "evaluation_date": "2026-02-09",
+    "evaluator": "automated_preliminary",
+    "documents_analyzed": [
+        "company_overview.md"
+    ],
+    "overall_score": 0.5,
+    "category_scores": {
+        "organizational_governance": 0.5,
+        "technical_alignment": 0.5,
+        "capability_resource": 0.67
+    },
+    "dimension_scores": {
+        "trustworthy_command": {
+            "score": 1,
+            "confidence": 0.35,
+            "reasoning": "Elon Musk has expressed AI safety concerns publicly but no governance structure disclosed.",
+            "evidence": [],
+            "red_flags": [
+                "No safety governance disclosed"
+            ],
+            "green_flags": [
+                "Founder historically safety-concerned"
+            ],
+            "gaps": [
+                "Safety governance",
+                "Decision-making structure"
+            ]
+        },
+        "research_closure": {
+            "score": 0,
+            "confidence": 0.4,
+            "reasoning": "No information on publication policies.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Publication policy"
+            ]
+        },
+        "operational_security": {
+            "score": 0,
+            "confidence": 0.4,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Security practices"
+            ]
+        },
+        "common_good_commitment": {
+            "score": 1,
+            "confidence": 0.4,
+            "reasoning": "Truth-seeking framing but limited public commitment.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Truth-seeking stated goal"
+            ],
+            "gaps": [
+                "Benefit humanity commitment"
+            ]
+        },
+        "distributional_shift": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "first_critical_try": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "inner_alignment": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "outer_alignment": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "interpretability_gap": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "reward_hacking": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "corrigibility": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "deceptive_alignment": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "eliciting_latent_knowledge": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "scalable_oversight": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "value_complexity": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "sharp_left_turn": {
+            "score": 1,
+            "confidence": 0.35,
+            "reasoning": "Founder has discussed AGI concerns but no xAI-specific documentation.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Explicit planning"
+            ]
+        },
+        "power_seeking": {
+            "score": 1,
+            "confidence": 0.35,
+            "reasoning": "Founder has discussed relevant concerns publicly.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Research program"
+            ]
+        },
+        "manipulation_persuasion": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "alignment_mindset": {
+            "score": 1,
+            "confidence": 0.4,
+            "reasoning": "Founder historically engaged with AI safety but xAI culture unclear.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Founder background"
+            ],
+            "gaps": [
+                "Organizational culture"
+            ]
+        },
+        "resource_adequacy": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Well-funded, frontier model efforts, but safety resource allocation unknown.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Well-funded"
+            ],
+            "gaps": [
+                "Safety resource allocation"
+            ]
+        },
+        "deployment_caution": {
+            "score": 0,
+            "confidence": 0.45,
+            "reasoning": "Rapid Grok deployment with limited public safety discussion.",
+            "evidence": [],
+            "red_flags": [
+                "Rapid deployment"
+            ],
+            "green_flags": [],
+            "gaps": [
+                "Deployment framework"
+            ]
+        }
+    },
+    "notes": "VERY LOW CONFIDENCE EVALUATION. xAI has minimal public documentation on safety practices. Scores reflect absence of public evidence, not necessarily internal practices. Lab should be invited to submit documentation for proper evaluation."
+}

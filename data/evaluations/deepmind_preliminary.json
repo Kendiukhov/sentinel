@@ -1,0 +1,310 @@
+{
+    "lab_id": "deepmind",
+    "lab_name": "Google DeepMind",
+    "evaluation_date": "2026-02-09",
+    "evaluator": "automated_updated",
+    "documents_analyzed": [
+        "responsibility_safety.md",
+        "early_warning_system.md"
+    ],
+    "overall_score": 2.4,
+    "category_scores": {
+        "organizational_governance": 2.75,
+        "technical_alignment": 2.21,
+        "capability_resource": 2.67
+    },
+    "dimension_scores": {
+        "trustworthy_command": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "AGI Safety Council with Shane Legg. RSC governance. Clear escalation structure for evaluations.",
+            "evidence": [
+                "Our AGI Safety Council, led by our Co-Founder and Chief AGI Scientist Shane Legg"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "AGI Safety Council",
+                "Shane Legg leadership",
+                "RSC governance"
+            ],
+            "gaps": [
+                "Decision-making authority details"
+            ]
+        },
+        "research_closure": {
+            "score": 2,
+            "confidence": 0.55,
+            "reasoning": "Not fully addressed. Part of Google creates complexity.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Publication policy clarity"
+            ]
+        },
+        "operational_security": {
+            "score": 3,
+            "confidence": 0.65,
+            "reasoning": "Extreme risk framework explicitly requires 'strong information security controls.'",
+            "evidence": [
+                "Strong information security controls and systems are applied to models that might pose extreme risks"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Security tied to risk level",
+                "Threat modeling"
+            ],
+            "gaps": [
+                "Specific protocols"
+            ]
+        },
+        "common_good_commitment": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "Mission explicitly for benefiting humanity. Extensive collaboration on safety framework.",
+            "evidence": [
+                "Our mission is to build AI responsibly to benefit humanity"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Benefit humanity mission",
+                "Multi-organization collaboration on safety"
+            ],
+            "gaps": []
+        },
+        "distributional_shift": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Mentioned in context of evaluation but not primary focus.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "OOD research focus"
+            ]
+        },
+        "first_critical_try": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "Early warning system explicitly designed to catch risks BEFORE deployment. Responsible training decisions.",
+            "evidence": [
+                "Responsible decisions are made about whether and how to train a new model that shows early signs of risk."
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Pre-training evaluation",
+                "Pre-deployment risk assessment",
+                "Early warning system"
+            ],
+            "gaps": []
+        },
+        "inner_alignment": {
+            "score": 2,
+            "confidence": 0.55,
+            "reasoning": "Related research exists but not explicit in collected docs.",
+            "evidence": [
+                "AI systems can learn to pursue undesired goals even when we correctly reward them for good behaviour"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Reward gaming research"
+            ],
+            "gaps": [
+                "Mesa-optimization focus"
+            ]
+        },
+        "outer_alignment": {
+            "score": 2,
+            "confidence": 0.55,
+            "reasoning": "Building human values research exists. Need more detail.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Human values research link"
+            ],
+            "gaps": [
+                "Objective specification research"
+            ]
+        },
+        "interpretability_gap": {
+            "score": 3,
+            "confidence": 0.65,
+            "reasoning": "Gemma Scope 2 for interpretability. Framework mentions examining internal workings.",
+            "evidence": [
+                "examine the model's internal workings"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Gemma Scope",
+                "Internal examination mentioned"
+            ],
+            "gaps": [
+                "Mechanistic interpretability depth"
+            ]
+        },
+        "reward_hacking": {
+            "score": 3,
+            "confidence": 0.65,
+            "reasoning": "Explicit 'specification gaming' research. Listed as key publication.",
+            "evidence": [
+                "Specification gaming: the flip side of AI ingenuity"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Specification gaming research",
+                "Gaming awareness"
+            ],
+            "gaps": []
+        },
+        "corrigibility": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Not explicitly addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Corrigibility research"
+            ]
+        },
+        "deceptive_alignment": {
+            "score": 2,
+            "confidence": 0.55,
+            "reasoning": "Deception listed as dangerous capability but detection methods not detailed.",
+            "evidence": [
+                "skilfully deceive humans in dialogue"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Deception as capability concern"
+            ],
+            "gaps": [
+                "Deception detection research"
+            ]
+        },
+        "eliciting_latent_knowledge": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Related interpretability work but not explicit ELK.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "ELK-specific research"
+            ]
+        },
+        "scalable_oversight": {
+            "score": 2,
+            "confidence": 0.55,
+            "reasoning": "Structured model access to auditors. Multi-stakeholder evaluation.",
+            "evidence": [
+                "grants structured model access to external safety researchers and model auditors"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "External auditor access",
+                "Multi-stakeholder oversight"
+            ],
+            "gaps": [
+                "Scalable oversight techniques"
+            ]
+        },
+        "value_complexity": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "How to build human values link exists but not detailed.",
+            "evidence": [
+                "How can we build human values into AI?"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Value research link"
+            ],
+            "gaps": [
+                "Value theory depth"
+            ]
+        },
+        "sharp_left_turn": {
+            "score": 3,
+            "confidence": 0.65,
+            "reasoning": "Explicit concern about capability jumps. Early warning system designed for this.",
+            "evidence": [
+                "future general-purpose models may learn dangerous capabilities by default"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Capability jump awareness",
+                "Early warning for emergent capabilities"
+            ],
+            "gaps": []
+        },
+        "power_seeking": {
+            "score": 2,
+            "confidence": 0.55,
+            "reasoning": "Related to dangerous capabilities but not explicit power-seeking focus.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Power-seeking research"
+            ]
+        },
+        "manipulation_persuasion": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "Manipulation explicitly listed as dangerous capability to evaluate for.",
+            "evidence": [
+                "manipulation, deception, cyber-offense, or other dangerous capabilities"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Manipulation as evaluation target",
+                "Persuasion awareness"
+            ],
+            "gaps": []
+        },
+        "alignment_mindset": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "Shane Legg leadership. Multi-org collaboration on safety framework.",
+            "evidence": [
+                "co-authored with colleagues from University of Cambridge, University of Oxford, University of Toronto, Université de Montréal, OpenAI, Anthropic, Alignment Research Center"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Shane Legg",
+                "Multi-org safety collaboration"
+            ],
+            "gaps": []
+        },
+        "resource_adequacy": {
+            "score": 3,
+            "confidence": 0.75,
+            "reasoning": "Massive resources, frontier models, dedicated safety teams.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Massive resources",
+                "Dedicated teams"
+            ],
+            "gaps": [
+                "Safety research % unclear"
+            ]
+        },
+        "deployment_caution": {
+            "score": 3,
+            "confidence": 0.7,
+            "reasoning": "Blueprint for deployment decisions. High bar for dangerous models.",
+            "evidence": [
+                "To deploy such a system in the real world, an AI developer would need to demonstrate an unusually high standard of safety."
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "High deployment bar",
+                "Evaluation-informed deployment"
+            ],
+            "gaps": []
+        }
+    },
+    "notes": "Updated evaluation with early warning system paper significantly improves technical alignment scores. DeepMind shows strong collaboration with safety community and structured approach to extreme risk evaluation. Still need more detailed technical alignment research disclosure."
+}

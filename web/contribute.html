@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribute - AI Safety Plans Comparison</title>
+    <style>
+        :root {
+            --bg-primary: #0a0f1a;
+            --bg-secondary: #151c2e;
+            --bg-card: #1a2236;
+            --bg-input: #0d1220;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #2d3a54;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a2236 0%, #0a0f1a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .contribution-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contribution-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .contribution-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .contribution-card.selected {
+            border-color: var(--accent);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .contribution-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contribution-card p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .icon {
+            font-size: 1.25rem;
+        }
+
+        .form-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group .hint {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: var(--bg-input);
+        }
+
+        .checkbox-item input {
+            accent-color: var(--accent);
+        }
+
+        .checkbox-item label {
+            font-size: 0.875rem;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-item:hover {
+            border-color: var(--accent);
+        }
+
+        .radio-item input {
+            accent-color: var(--accent);
+        }
+
+        .radio-item.selected {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--accent);
+        }
+
+        .category-section {
+            margin-bottom: 1rem;
+        }
+
+        .category-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .evidence-entry {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .evidence-entry h4 {
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .add-evidence-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-evidence-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .status-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .status-message.success {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid var(--success);
+            color: var(--success);
+            display: block;
+        }
+
+        .status-message.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            display: block;
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+        }
+
+        .progress-step.active {
+            background: var(--accent);
+        }
+
+        .progress-step.completed {
+            background: var(--success);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .contribution-types {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>AI Safety Plans Comparison</h1>
+            <nav>
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="contribute.html" class="nav-link" style="color: var(--accent);">Contribute</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Contribute to the Platform</h1>
+            <p>Help improve AI safety evaluation through community contributions</p>
+        </div>
+
+        <div class="contribution-types">
+            <div class="contribution-card" data-type="evidence" onclick="selectType('evidence')">
+                <h3><span class="icon">📄</span> Submit Evidence</h3>
+                <p>Add new documentation or quotes from AI lab safety publications</p>
+            </div>
+            <div class="contribution-card" data-type="correction" onclick="selectType('correction')">
+                <h3><span class="icon">✏️</span> Suggest Correction</h3>
+                <p>Point out errors in existing evaluations or outdated information</p>
+            </div>
+            <div class="contribution-card" data-type="framework" onclick="selectType('framework')">
+                <h3><span class="icon">🔧</span> Framework Feedback</h3>
+                <p>Suggest improvements to dimensions or scoring criteria</p>
+            </div>
+        </div>
+
+        <!-- Evidence Submission Form -->
+        <div class="form-section" id="evidence-form">
+            <h2>Submit New Evidence</h2>
+
+            <div id="evidence-status" class="status-message"></div>
+
+            <form id="evidence-submission">
+                <div class="form-group">
+                    <label for="doc-url">Document URL *</label>
+                    <input type="url" id="doc-url" required placeholder="https://...">
+                    <p class="hint">Direct link to the source document</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="doc-title">Document Title *</label>
+                    <input type="text" id="doc-title" required placeholder="e.g., Anthropic RSP Overview">
+                </div>
+
+                <div class="form-group">
+                    <label for="lab-select">Lab *</label>
+                    <select id="lab-select" required>
+                        <option value="">Select a lab...</option>
+                        <option value="openai">OpenAI</option>
+                        <option value="anthropic">Anthropic</option>
+                        <option value="deepmind">Google DeepMind</option>
+                        <option value="meta">Meta AI</option>
+                        <option value="xai">xAI</option>
+                        <option value="mistral">Mistral AI</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doc-type">Document Type *</label>
+                    <select id="doc-type" required>
+                        <option value="">Select type...</option>
+                        <option value="policy">Official Safety Policy</option>
+                        <option value="blog">Blog Post / Statement</option>
+                        <option value="paper">Research Paper</option>
+                        <option value="interview">Interview / Podcast</option>
+                        <option value="filing">Regulatory Filing</option>
+                        <option value="news">News Report</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pub-date">Publication Date</label>
+                    <input type="date" id="pub-date">
+                </div>
+
+                <div class="form-group">
+                    <label>Relevant Dimensions *</label>
+                    <p class="hint">Select all dimensions this evidence relates to</p>
+
+                    <div class="category-section">
+                        <div class="category-title">Organizational & Governance</div>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-trustworthy_command" value="trustworthy_command">
+                                <label for="dim-trustworthy_command">Trustworthy Command</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-research_closure" value="research_closure">
+                                <label for="dim-research_closure">Research Closure</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-operational_security" value="operational_security">
+                                <label for="dim-operational_security">Operational Security</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-common_good" value="common_good_commitment">
+                                <label for="dim-common_good">Common Good Commitment</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="category-section">
+                        <div class="category-title">Technical Alignment</div>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-distributional_shift" value="distributional_shift">
+                                <label for="dim-distributional_shift">Distributional Shift</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-first_critical_try" value="first_critical_try">
+                                <label for="dim-first_critical_try">First Critical Try</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-inner_alignment" value="inner_alignment">
+                                <label for="dim-inner_alignment">Inner Alignment</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-outer_alignment" value="outer_alignment">
+                                <label for="dim-outer_alignment">Outer Alignment</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-interpretability" value="interpretability_gap">
+                                <label for="dim-interpretability">Interpretability</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-reward_hacking" value="reward_hacking">
+                                <label for="dim-reward_hacking">Reward Hacking</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-corrigibility" value="corrigibility">
+                                <label for="dim-corrigibility">Corrigibility</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-deceptive" value="deceptive_alignment">
+                                <label for="dim-deceptive">Deceptive Alignment</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-elk" value="eliciting_latent_knowledge">
+                                <label for="dim-elk">Eliciting Latent Knowledge</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-scalable" value="scalable_oversight">
+                                <label for="dim-scalable">Scalable Oversight</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-value" value="value_complexity">
+                                <label for="dim-value">Value Complexity</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-sharp" value="sharp_left_turn">
+                                <label for="dim-sharp">Sharp Left Turn</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-power" value="power_seeking">
+                                <label for="dim-power">Power-Seeking</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-manipulation" value="manipulation_persuasion">
+                                <label for="dim-manipulation">Manipulation</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="category-section">
+                        <div class="category-title">Capability & Resource</div>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-mindset" value="alignment_mindset">
+                                <label for="dim-mindset">Alignment Mindset</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-resource" value="resource_adequacy">
+                                <label for="dim-resource">Resource Adequacy</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dim-deployment" value="deployment_caution">
+                                <label for="dim-deployment">Deployment Caution</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="evidence-entries">
+                    <label>Evidence Details *</label>
+                    <p class="hint" style="margin-bottom: 1rem;">For each dimension selected, provide a quote and your
+                        interpretation</p>
+
+                    <div class="evidence-entry">
+                        <h4>
+                            Evidence #1
+                            <button type="button" class="remove-btn" onclick="removeEntry(this)"
+                                style="display:none;">Remove</button>
+                        </h4>
+                        <div class="form-group">
+                            <label>Direct Quote</label>
+                            <textarea placeholder="Paste the relevant quote from the document..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Interpretation</label>
+                            <textarea
+                                placeholder="Explain what this evidence shows about the selected dimension(s)..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Evidence Type</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="evidence-type-1" value="supports"> Supports higher score
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="evidence-type-1" value="undermines"> Supports lower score
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="evidence-type-1" value="mixed"> Mixed/unclear
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="add-evidence-btn" onclick="addEvidence()">
+                    + Add Another Quote/Evidence
+                </button>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label for="context">Additional Context</label>
+                    <textarea id="context" placeholder="Any relevant background information..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Conflicts of Interest</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="no-conflicts" value="none" checked>
+                            <label for="no-conflicts">No conflicts to declare</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="employed" value="employed">
+                            <label for="employed">Employed by evaluated lab</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="funded" value="funded">
+                            <label for="funded">Funded by evaluated lab</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="competitor" value="competitor">
+                            <label for="competitor">Work for competitor</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="saveDraft()">Save Draft</button>
+                    <button type="submit" class="btn btn-primary">Submit Evidence</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Correction Form -->
+        <div class="form-section" id="correction-form">
+            <h2>Suggest a Correction</h2>
+
+            <form id="correction-submission">
+                <div class="form-group">
+                    <label for="corr-lab">Lab *</label>
+                    <select id="corr-lab" required>
+                        <option value="">Select a lab...</option>
+                        <option value="openai">OpenAI</option>
+                        <option value="anthropic">Anthropic</option>
+                        <option value="deepmind">Google DeepMind</option>
+                        <option value="meta">Meta AI</option>
+                        <option value="xai">xAI</option>
+                        <option value="mistral">Mistral AI</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="corr-dimension">Dimension *</label>
+                    <select id="corr-dimension" required>
+                        <option value="">Select dimension...</option>
+                        <!-- Options populated dynamically -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="corr-type">Correction Type *</label>
+                    <select id="corr-type" required>
+                        <option value="">Select type...</option>
+                        <option value="factual">Factual Error</option>
+                        <option value="outdated">Outdated Information</option>
+                        <option value="misquote">Misquote or Wrong Attribution</option>
+                        <option value="missing">Missing Important Evidence</option>
+                        <option value="interpretation">Disputed Interpretation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="corr-current">Current Content (what needs correction) *</label>
+                    <textarea id="corr-current" required
+                        placeholder="Describe or quote the current content that is incorrect..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="corr-suggested">Suggested Correction *</label>
+                    <textarea id="corr-suggested" required placeholder="What should it say instead?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="corr-source">Supporting Source</label>
+                    <input type="url" id="corr-source" placeholder="https://... (link to correct information)">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Correction</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Framework Feedback Form -->
+        <div class="form-section" id="framework-form">
+            <h2>Framework Feedback</h2>
+
+            <form id="framework-submission">
+                <div class="form-group">
+                    <label for="fb-type">Feedback Type *</label>
+                    <select id="fb-type" required>
+                        <option value="">Select type...</option>
+                        <option value="missing-dimension">Missing Dimension</option>
+                        <option value="modify-dimension">Modify Existing Dimension</option>
+                        <option value="scoring-calibration">Scoring Calibration Issue</option>
+                        <option value="weighting">Category/Dimension Weighting</option>
+                        <option value="general">General Improvement</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fb-dimension">Related Dimension (if applicable)</label>
+                    <select id="fb-dimension">
+                        <option value="">Not dimension-specific</option>
+                        <!-- Options populated dynamically -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fb-summary">Summary *</label>
+                    <input type="text" id="fb-summary" required placeholder="Brief description of your feedback">
+                </div>
+
+                <div class="form-group">
+                    <label for="fb-detail">Detailed Description *</label>
+                    <textarea id="fb-detail" required
+                        placeholder="Explain your feedback in detail. For new dimensions, include: name, core problem, key questions, suggested adequacy levels..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="fb-rationale">Rationale</label>
+                    <textarea id="fb-rationale"
+                        placeholder="Why is this change important? What would be missed without it?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="fb-sources">Supporting Sources</label>
+                    <textarea id="fb-sources"
+                        placeholder="Links to relevant papers, articles, or discussions"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        let evidenceCount = 1;
+
+        function selectType(type) {
+            // Update cards
+            document.querySelectorAll('.contribution-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelector(`[data-type="${type}"]`).classList.add('selected');
+
+            // Show corresponding form
+            document.querySelectorAll('.form-section').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.getElementById(`${type}-form`).classList.add('active');
+        }
+
+        function addEvidence() {
+            evidenceCount++;
+            const container = document.getElementById('evidence-entries');
+            const entry = document.createElement('div');
+            entry.className = 'evidence-entry';
+            entry.innerHTML = `
+                <h4>
+                    Evidence #${evidenceCount}
+                    <button type="button" class="remove-btn" onclick="removeEntry(this)">Remove</button>
+                </h4>
+                <div class="form-group">
+                    <label>Direct Quote</label>
+                    <textarea placeholder="Paste the relevant quote from the document..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Your Interpretation</label>
+                    <textarea placeholder="Explain what this evidence shows..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Evidence Type</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="evidence-type-${evidenceCount}" value="supports"> Supports higher score
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="evidence-type-${evidenceCount}" value="undermines"> Supports lower score
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="evidence-type-${evidenceCount}" value="mixed"> Mixed/unclear
+                        </label>
+                    </div>
+                </div>
+            `;
+            container.appendChild(entry);
+        }
+
+        function removeEntry(btn) {
+            btn.closest('.evidence-entry').remove();
+            // Renumber remaining entries
+            document.querySelectorAll('.evidence-entry h4').forEach((h4, i) => {
+                h4.childNodes[0].textContent = `Evidence #${i + 1}`;
+            });
+        }
+
+        function saveDraft() {
+            // Save to localStorage
+            const formData = new FormData(document.getElementById('evidence-submission'));
+            const data = Object.fromEntries(formData);
+            localStorage.setItem('evidence-draft', JSON.stringify(data));
+            alert('Draft saved!');
+        }
+
+        // Form submission handlers
+        document.getElementById('evidence-submission').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const status = document.getElementById('evidence-status');
+
+            // In production, this would POST to an API
+            status.className = 'status-message success';
+            status.textContent = 'Evidence submitted successfully! It will be reviewed within 2-3 days.';
+
+            // Reset form after delay
+            setTimeout(() => {
+                e.target.reset();
+                status.style.display = 'none';
+            }, 5000);
+        });
+
+        document.getElementById('correction-submission').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            alert('Correction submitted! It will be reviewed by our team.');
+            e.target.reset();
+        });
+
+        document.getElementById('framework-submission').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            alert('Feedback submitted! Thank you for helping improve the framework.');
+            e.target.reset();
+        });
+
+        // Populate dimension dropdowns
+        const dimensions = [
+            'Trustworthy Command', 'Research Closure', 'Operational Security', 'Common Good Commitment',
+            'Distributional Shift', 'First Critical Try', 'Inner Alignment', 'Outer Alignment',
+            'Interpretability Gap', 'Reward Hacking', 'Corrigibility', 'Deceptive Alignment',
+            'Eliciting Latent Knowledge', 'Scalable Oversight', 'Value Complexity', 'Sharp Left Turn',
+            'Power-Seeking', 'Manipulation and Persuasion', 'Alignment Mindset', 'Resource Adequacy',
+            'Deployment Caution'
+        ];
+
+        const dimensionSelects = document.querySelectorAll('#corr-dimension, #fb-dimension');
+        dimensionSelects.forEach(select => {
+            dimensions.forEach(dim => {
+                const opt = document.createElement('option');
+                opt.value = dim.toLowerCase().replace(/ /g, '_');
+                opt.textContent = dim;
+                select.appendChild(opt);
+            });
+        });
+    </script>
+</body>
+
+</html>

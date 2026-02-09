@@ -1,0 +1,169 @@
+{
+    "comparison_id": "updated_2026-02-09",
+    "framework_version": "1.0",
+    "evaluation_date": "2026-02-09",
+    "status": "preliminary_updated",
+    "labs_evaluated": [
+        "anthropic",
+        "deepmind",
+        "openai",
+        "meta",
+        "mistral",
+        "xai"
+    ],
+    "overall_rankings": [
+        {
+            "rank": 1,
+            "lab_id": "anthropic",
+            "score": 3.2,
+            "confidence": 0.76,
+            "delta": "+0.4"
+        },
+        {
+            "rank": 2,
+            "lab_id": "deepmind",
+            "score": 2.4,
+            "confidence": 0.60,
+            "delta": "+0.4"
+        },
+        {
+            "rank": 3,
+            "lab_id": "openai",
+            "score": 2.1,
+            "confidence": 0.53,
+            "delta": "NEW"
+        },
+        {
+            "rank": 4,
+            "lab_id": "meta",
+            "score": 1.6,
+            "confidence": 0.47,
+            "delta": "0"
+        },
+        {
+            "rank": 5,
+            "lab_id": "mistral",
+            "score": 0.7,
+            "confidence": 0.38,
+            "delta": "0"
+        },
+        {
+            "rank": 6,
+            "lab_id": "xai",
+            "score": 0.5,
+            "confidence": 0.34,
+            "delta": "0"
+        }
+    ],
+    "category_matrix": {
+        "organizational_governance": {
+            "anthropic": 3.25,
+            "deepmind": 2.75,
+            "openai": 2.25,
+            "meta": 1.50,
+            "mistral": 0.75,
+            "xai": 0.50
+        },
+        "technical_alignment": {
+            "anthropic": 3.21,
+            "deepmind": 2.21,
+            "openai": 1.93,
+            "meta": 1.43,
+            "mistral": 0.57,
+            "xai": 0.50
+        },
+        "capability_resource": {
+            "anthropic": 3.00,
+            "deepmind": 2.67,
+            "openai": 2.33,
+            "meta": 2.00,
+            "mistral": 1.00,
+            "xai": 0.67
+        }
+    },
+    "top_performers_by_dimension": {
+        "interpretability_gap": {
+            "lab": "anthropic",
+            "score": 4
+        },
+        "scalable_oversight": {
+            "lab": "anthropic",
+            "score": 4
+        },
+        "deceptive_alignment": {
+            "lab": "anthropic",
+            "score": 4
+        },
+        "first_critical_try": {
+            "lab": "anthropic",
+            "score": 4
+        },
+        "deployment_caution": {
+            "lab": "anthropic",
+            "score": 4
+        },
+        "common_good_commitment": {
+            "lab": "anthropic",
+            "score": 4
+        },
+        "alignment_mindset": {
+            "lab": "anthropic",
+            "score": 4
+        },
+        "reward_hacking": {
+            "lab": "deepmind",
+            "score": 3
+        },
+        "manipulation_persuasion": {
+            "lab": "deepmind",
+            "score": 3
+        },
+        "outer_alignment": {
+            "labs": [
+                "anthropic",
+                "openai"
+            ],
+            "score": 3
+        }
+    },
+    "key_findings": [
+        "Anthropic leads in 7 dimensions with score of 4/4",
+        "RSP provides strongest commitment framework with pause capability",
+        "DeepMind shows strong multi-organization safety collaboration",
+        "OpenAI Model Spec provides systematic behavior specification but lacks technical alignment research disclosure",
+        "Meta/Mistral open-source strategy inherently conflicts with control-focused dimensions",
+        "xAI has essentially no public safety documentation despite founder's historical safety concerns"
+    ],
+    "documentation_quality": {
+        "anthropic": {
+            "level": "high",
+            "docs_collected": 2,
+            "major_gaps": 1
+        },
+        "deepmind": {
+            "level": "medium",
+            "docs_collected": 2,
+            "major_gaps": 3
+        },
+        "openai": {
+            "level": "medium",
+            "docs_collected": 1,
+            "major_gaps": 2
+        },
+        "meta": {
+            "level": "low",
+            "docs_collected": 1,
+            "major_gaps": 5
+        },
+        "mistral": {
+            "level": "minimal",
+            "docs_collected": 1,
+            "major_gaps": 8
+        },
+        "xai": {
+            "level": "minimal",
+            "docs_collected": 1,
+            "major_gaps": 10
+        }
+    }
+}

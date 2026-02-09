@@ -1,0 +1,30 @@
+{
+    "lab_id": "ai21",
+    "lab_name": "AI21 Labs",
+    "description": "Enterprise AI company building Jamba models with focus on responsible AI",
+    "website": "https://ai21.com",
+    "founded": 2017,
+    "headquarters": "Tel Aviv, Israel",
+    "documents": [
+        {
+            "id": "ai21_responsible_ai",
+            "filename": "safety_framework.md",
+            "title": "AI21 Labs Responsible AI Framework",
+            "doc_type": "safety_plan",
+            "source_url": "https://ai21.com",
+            "date": "2024-08"
+        }
+    ],
+    "key_models": [
+        "Jamba",
+        "Jamba-Instruct",
+        "Jamba 1.5",
+        "Jurassic"
+    ],
+    "safety_focus_areas": [
+        "OECD alignment",
+        "Enterprise safety",
+        "Usage guidelines",
+        "International governance"
+    ]
+}

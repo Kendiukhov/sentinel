@@ -1,0 +1,280 @@
+{
+    "lab_id": "cohere",
+    "lab_name": "Cohere",
+    "evaluation_date": "2026-02-09",
+    "evaluator": "preliminary_automated",
+    "documents_analyzed": [
+        "safety_framework.md"
+    ],
+    "overall_score": 1.8,
+    "category_scores": {
+        "organizational_governance": 2.4,
+        "technical_alignment": 1.3,
+        "capability_resource": 2.0
+    },
+    "dimension_scores": {
+        "trustworthy_command": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Usage policy and governance framework documented, but internal structure not disclosed.",
+            "evidence": [
+                "EU AI Act Code of Practice signatory"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "EU AI Act commitment",
+                "Clear usage guidelines"
+            ],
+            "gaps": [
+                "Internal governance details",
+                "Safety decision-making process"
+            ]
+        },
+        "research_closure": {
+            "score": 2,
+            "confidence": 0.4,
+            "reasoning": "No explicit capabilities publication policy documented.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Capabilities research policy",
+                "Publication guidelines"
+            ]
+        },
+        "operational_security": {
+            "score": 3,
+            "confidence": 0.6,
+            "reasoning": "Strong security focus as part of responsible AI framework. Enterprise-grade security.",
+            "evidence": [
+                "Security-first stance",
+                "Protection against data poisoning"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Enterprise security focus",
+                "Data integrity measures"
+            ],
+            "gaps": []
+        },
+        "common_good_commitment": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Enterprise focus. No explicit existential risk framing.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Responsible AI principles"
+            ],
+            "gaps": [
+                "Existential risk consideration",
+                "Pause commitment"
+            ]
+        },
+        "distributional_shift": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed in available documentation.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "OOD detection",
+                "Distribution shift research"
+            ]
+        },
+        "first_critical_try": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "No explicit consideration of irreversibility or one-shot scenarios.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "First critical try awareness"
+            ]
+        },
+        "inner_alignment": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed in available documentation.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Mesa-optimization considerations"
+            ]
+        },
+        "outer_alignment": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "BOLD dataset testing for bias but not specification alignment.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Objective specification"
+            ]
+        },
+        "interpretability_gap": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "No interpretability research mentioned.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Interpretability research"
+            ]
+        },
+        "reward_hacking": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed in available documentation.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Reward hacking mitigation"
+            ]
+        },
+        "corrigibility": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "No explicit corrigibility considerations.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Shutdown research",
+                "Corrigibility"
+            ]
+        },
+        "deceptive_alignment": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed in available documentation.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Deceptive alignment awareness"
+            ]
+        },
+        "eliciting_latent_knowledge": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "No ELK research mentioned.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "ELK research"
+            ]
+        },
+        "scalable_oversight": {
+            "score": 2,
+            "confidence": 0.4,
+            "reasoning": "Enterprise human-in-the-loop workflows implied.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Enterprise oversight focus"
+            ],
+            "gaps": [
+                "Scalable oversight research"
+            ]
+        },
+        "value_complexity": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed in available documentation.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Value learning"
+            ]
+        },
+        "sharp_left_turn": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "No consideration of rapid capability gains.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Capability jump awareness"
+            ]
+        },
+        "power_seeking": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed in available documentation.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Power-seeking awareness"
+            ]
+        },
+        "manipulation_persuasion": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Bias testing includes some manipulation-related metrics.",
+            "evidence": [
+                "BOLD dataset testing"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Bias testing"
+            ],
+            "gaps": [
+                "Systematic persuasion evaluation"
+            ]
+        },
+        "alignment_mindset": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Responsible AI focus but not alignment-specific.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Responsible AI commitment"
+            ],
+            "gaps": [
+                "Alignment research team",
+                "Alignment publications"
+            ]
+        },
+        "resource_adequacy": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Well-funded enterprise company but safety resource allocation unknown.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Well-funded"
+            ],
+            "gaps": [
+                "Safety resource allocation"
+            ]
+        },
+        "deployment_caution": {
+            "score": 3,
+            "confidence": 0.6,
+            "reasoning": "Clear prohibited use cases. Enterprise deployment focus.",
+            "evidence": [
+                "Prohibited use documentation",
+                "Usage guidelines"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Clear prohibited uses",
+                "Enterprise caution"
+            ],
+            "gaps": []
+        }
+    },
+    "notes": "Cohere focuses on enterprise safety, security, and regulatory compliance (EU AI Act). Strong on responsible use guidelines but limited public documentation on technical alignment research. No explicit consideration of advanced alignment problems like deceptive alignment or mesa-optimization."
+}

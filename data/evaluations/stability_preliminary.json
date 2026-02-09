@@ -1,0 +1,275 @@
+{
+    "lab_id": "stability",
+    "lab_name": "Stability AI",
+    "evaluation_date": "2026-02-09",
+    "evaluator": "preliminary_automated",
+    "documents_analyzed": [
+        "safety_framework.md"
+    ],
+    "overall_score": 1.5,
+    "category_scores": {
+        "organizational_governance": 2.5,
+        "technical_alignment": 0.9,
+        "capability_resource": 1.5
+    },
+    "dimension_scores": {
+        "trustworthy_command": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Six safety principles documented but governance structure not disclosed.",
+            "evidence": [
+                "Six guiding principles"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Published safety principles"
+            ],
+            "gaps": [
+                "Internal governance",
+                "Safety decision process"
+            ]
+        },
+        "research_closure": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "May limit code releases but open source by default.",
+            "evidence": [
+                "May limit code releases to prevent misuse"
+            ],
+            "red_flags": [
+                "Open source by default may accelerate risks"
+            ],
+            "green_flags": [
+                "Willingness to limit releases"
+            ],
+            "gaps": []
+        },
+        "operational_security": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Data screening and content filtering mentioned.",
+            "evidence": [
+                "Data integrity screening",
+                "Content filtering"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Data screening"
+            ],
+            "gaps": [
+                "Model weight security for open models"
+            ]
+        },
+        "common_good_commitment": {
+            "score": 3,
+            "confidence": 0.6,
+            "reasoning": "Strong child safety commitment. Partnership with safety organizations.",
+            "evidence": [
+                "Child safety partnerships",
+                "Thorn, IWF collaboration"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Child safety focus",
+                "External partnerships"
+            ],
+            "gaps": [
+                "Existential risk framing"
+            ]
+        },
+        "distributional_shift": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed in available documentation.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "OOD considerations"
+            ]
+        },
+        "first_critical_try": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "No explicit consideration.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Irreversibility awareness"
+            ]
+        },
+        "inner_alignment": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed. Image models have different alignment profile.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Inner alignment research"
+            ]
+        },
+        "outer_alignment": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Content safety focus rather than objective alignment.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Objective specification"
+            ]
+        },
+        "interpretability_gap": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "No interpretability research mentioned.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Interpretability"
+            ]
+        },
+        "reward_hacking": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not relevant to diffusion model focus.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "corrigibility": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Shutdown research"
+            ]
+        },
+        "deceptive_alignment": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed. Less relevant for current image models.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Deceptive alignment awareness"
+            ]
+        },
+        "eliciting_latent_knowledge": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "scalable_oversight": {
+            "score": 2,
+            "confidence": 0.4,
+            "reasoning": "Safety classifier for content moderation.",
+            "evidence": [
+                "AI-based Safety Classifier"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Automated safety classification"
+            ],
+            "gaps": []
+        },
+        "value_complexity": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "sharp_left_turn": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "No consideration of capability jumps.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "power_seeking": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "manipulation_persuasion": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Focus on CSAM prevention and content safety.",
+            "evidence": [
+                "Child safety focus",
+                "Content moderation"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Content safety"
+            ],
+            "gaps": []
+        },
+        "alignment_mindset": {
+            "score": 1,
+            "confidence": 0.4,
+            "reasoning": "Safety focus but not alignment-specific. Open source philosophy may conflict with safety.",
+            "evidence": [],
+            "red_flags": [
+                "Open source by default may accelerate risks"
+            ],
+            "green_flags": [
+                "Safety principles"
+            ],
+            "gaps": [
+                "Alignment research"
+            ]
+        },
+        "resource_adequacy": {
+            "score": 2,
+            "confidence": 0.4,
+            "reasoning": "Well-funded but organizational instability in 2024.",
+            "evidence": [],
+            "red_flags": [
+                "Financial challenges reported"
+            ],
+            "green_flags": [],
+            "gaps": [
+                "Stability of safety resources"
+            ]
+        },
+        "deployment_caution": {
+            "score": 3,
+            "confidence": 0.6,
+            "reasoning": "Clear prohibited uses. Multiple safety filters.",
+            "evidence": [
+                "AUP",
+                "Content filters",
+                "Child safety protocols"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Prohibited use policy",
+                "Multi-layer filtering"
+            ],
+            "gaps": []
+        }
+    },
+    "notes": "Stability AI has strong focus on content safety, child protection, and responsible open source. However, open source approach may inadvertently accelerate risks. Limited alignment research for image/diffusion models. Strong industry partnerships for child safety."
+}

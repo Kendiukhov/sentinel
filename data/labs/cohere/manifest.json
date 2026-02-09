@@ -1,0 +1,30 @@
+{
+    "lab_id": "cohere",
+    "lab_name": "Cohere",
+    "description": "Enterprise AI company building language models for business applications",
+    "website": "https://cohere.com",
+    "founded": 2019,
+    "headquarters": "Toronto, Canada",
+    "documents": [
+        {
+            "id": "cohere_safety_framework",
+            "filename": "safety_framework.md",
+            "title": "Cohere Safety and Responsibility Framework",
+            "doc_type": "safety_plan",
+            "source_url": "https://cohere.com/responsibility",
+            "date": "2025-02"
+        }
+    ],
+    "key_models": [
+        "Command R",
+        "Command R+",
+        "Embed",
+        "Rerank"
+    ],
+    "safety_focus_areas": [
+        "Enterprise security",
+        "Bias mitigation",
+        "Regulatory compliance",
+        "Data privacy"
+    ]
+}

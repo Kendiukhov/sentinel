@@ -1,0 +1,125 @@
+{
+    "version": "1.0.0",
+    "description": "Evaluation rubrics for analyzing AI lab safety plans against the Hard Problems framework",
+    "scoring_scale": {
+        "0": {
+            "level": "Absent",
+            "description": "No visible acknowledgment of the problem",
+            "typical_evidence": "No mention in safety plans, no research program, no public statements"
+        },
+        "1": {
+            "level": "Token",
+            "description": "Surface-level acknowledgment; vague commitments; symbolic efforts",
+            "typical_evidence": "Brief mentions, general statements about safety, no specific research or policies"
+        },
+        "2": {
+            "level": "Improving",
+            "description": "Genuine effort, but structurally inadequate; partial solutions",
+            "typical_evidence": "Active research, some policies, acknowledge limitations but lack comprehensive approach"
+        },
+        "3": {
+            "level": "Adequate",
+            "description": "Meets the bar for 'might actually work'; serious, comprehensive approach",
+            "typical_evidence": "Comprehensive research program, strong policies, conservative deployment, explicit acknowledgment of difficulty"
+        },
+        "4": {
+            "level": "Excellent",
+            "description": "Beyond what's needed; sets the standard (theoretical only in most cases)",
+            "typical_evidence": "Industry-leading approach, robust solutions, deep engagement - rarely observed"
+        }
+    },
+    "evidence_types": [
+        {
+            "type": "published_research",
+            "description": "Peer-reviewed papers, technical reports, blog posts on specific alignment problems",
+            "weight": "high",
+            "examples": [
+                "Alignment research papers",
+                "Technical blog posts",
+                "Arxiv preprints"
+            ]
+        },
+        {
+            "type": "safety_policies",
+            "description": "Published policies about safety practices, deployment criteria, internal processes",
+            "weight": "high",
+            "examples": [
+                "RSPs",
+                "Deployment policies",
+                "Safety frameworks"
+            ]
+        },
+        {
+            "type": "public_statements",
+            "description": "Statements by leadership about alignment challenges and approaches",
+            "weight": "medium",
+            "examples": [
+                "Blog posts",
+                "Interviews",
+                "Conference talks",
+                "Twitter/X threads"
+            ]
+        },
+        {
+            "type": "organizational_structure",
+            "description": "Information about how safety is organized, who has authority, reporting lines",
+            "weight": "medium",
+            "examples": [
+                "Organizational charts",
+                "Team descriptions",
+                "Leadership bios"
+            ]
+        },
+        {
+            "type": "track_record",
+            "description": "Historical decisions and actions demonstrating safety commitment",
+            "weight": "high",
+            "examples": [
+                "Delayed deployments",
+                "Unpublished research",
+                "Safety-motivated decisions"
+            ]
+        },
+        {
+            "type": "third_party_assessment",
+            "description": "External evaluations, audits, or expert opinions",
+            "weight": "medium",
+            "examples": [
+                "Independent audits",
+                "Expert commentary",
+                "Government evaluations"
+            ]
+        }
+    ],
+    "analysis_prompts": {
+        "general": "Analyze the following AI lab's safety documentation against the '{dimension_name}' dimension of the Hard Problems framework.\n\nCore Problem: {core_problem}\n\nKey Questions:\n{key_questions}\n\nProvide:\n1. A score from 0-4 based on the adequacy levels\n2. Specific evidence from the documentation supporting the score\n3. Red flags present (if any)\n4. Green flags present (if any)\n5. Key gaps or missing elements\n6. Confidence level (low/medium/high) in the assessment",
+        "comparison": "Compare the following AI labs on the '{dimension_name}' dimension:\n\n{lab_summaries}\n\nProvide:\n1. Ranking from strongest to weakest\n2. Key differentiators\n3. Common strengths across labs\n4. Common gaps across labs\n5. Notable outliers or unique approaches"
+    },
+    "aggregation_rules": {
+        "category_score": "Weighted average of dimension scores within category, with critical dimensions weighted 1.5x",
+        "overall_score": "Weighted average of category scores: Technical (50%), Organizational (30%), Capability (20%)",
+        "critical_dimensions": [
+            "distributional_shift",
+            "first_critical_try",
+            "inner_alignment",
+            "deceptive_alignment",
+            "sharp_left_turn",
+            "trustworthy_command",
+            "alignment_mindset"
+        ]
+    },
+    "confidence_calibration": {
+        "high": {
+            "description": "Multiple independent evidence sources, clear documentation, consistent signals",
+            "minimum_evidence": 3
+        },
+        "medium": {
+            "description": "Some evidence, possibly incomplete or from single source",
+            "minimum_evidence": 1
+        },
+        "low": {
+            "description": "Inferred from indirect evidence, absence of information, or contradictory signals",
+            "minimum_evidence": 0
+        }
+    }
+}

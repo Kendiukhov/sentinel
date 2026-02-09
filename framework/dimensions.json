@@ -1,0 +1,699 @@
+{
+    "version": "1.0.0",
+    "title": "Hard Problems of Alignment Framework",
+    "description": "A comprehensive framework for evaluating AI safety plans against core alignment challenges, synthesized from Yudkowsky's writings.",
+    "source_references": [
+        "https://www.lesswrong.com/posts/keiYkaeoLHoKK4LYA/six-dimensions-of-operational-adequacy-in-agi-projects",
+        "https://www.lesswrong.com/posts/uMQ3cqWDPHhjtiesc/agi-ruin-a-list-of-lethalities"
+    ],
+    "categories": [
+        {
+            "id": "organizational",
+            "name": "Organizational & Governance Challenges",
+            "description": "Problems related to who controls AGI development, how IP is managed, and commitment to beneficial outcomes."
+        },
+        {
+            "id": "technical",
+            "name": "Technical Alignment Problems",
+            "description": "Core technical challenges in ensuring AGI systems have aligned goals and behave safely."
+        },
+        {
+            "id": "capability",
+            "name": "Capability & Resource Adequacy",
+            "description": "Whether the organization has the resources, mindset, and approach to actually solve alignment."
+        }
+    ],
+    "dimensions": [
+        {
+            "id": "trustworthy_command",
+            "category": "organizational",
+            "name": "Trustworthy Command",
+            "short_description": "Power over AGI must be in alignment-aware hands",
+            "core_problem": "Legal and pragmatic control of AGI IP (including running systems) must be held by people who understand alignment difficulty and won't override safety measures. Leadership opposed to alignment efforts or believing AGI will be 'automatically friendly' poses existential risk.",
+            "key_questions": [
+                "Who has legal control over the AI systems and IP?",
+                "Can alignment-skeptics or capability-accelerationists veto safety measures?",
+                "Do board members understand orthogonality and instrumental convergence?",
+                "Are there safeguards against leadership deciding to 'open-source' or rapidly deploy?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "No acknowledgment that leadership alignment matters; control in hands of people openly hostile to safety efforts.",
+                "1_token": "Leadership makes vague statements about safety being important, but people who oppose alignment efforts have veto power.",
+                "2_improving": "Legal contracts restrict control, but alignment-aware leadership doesn't have ultimate authority. Some board members remain unconvinced.",
+                "3_adequate": "Entire command structure including all board members fully understand alignment difficulty. Technical leadership has authority to implement safety measures over commercial objections.",
+                "4_excellent": "Complete insulation from external pressures (governments, shareholders) that might override safety. Theoretical ideal rarely achievable."
+            },
+            "red_flags": [
+                "Leadership publicly dismissing alignment concerns as 'keeping AI chained up'",
+                "Board members with purely commercial motivations",
+                "History of overriding safety researchers' recommendations",
+                "Statements suggesting AGI will be 'automatically beneficial'"
+            ],
+            "green_flags": [
+                "Explicit statements acknowledging alignment difficulty",
+                "Safety researchers in positions of real authority",
+                "History of delaying deployment for safety reasons",
+                "Legal structures preventing hostile takeover of safety decisions"
+            ]
+        },
+        {
+            "id": "research_closure",
+            "category": "organizational",
+            "name": "Research Closure",
+            "short_description": "Capability-laden insights must be protected from proliferation",
+            "core_problem": "Tradeoffs between alignment and capabilities mean the challenge becomes unwinnable if there isn't a project with reasonable lead time. Publishing capability-laden insights accelerates less cautious competitors.",
+            "key_questions": [
+                "Is there organizational support for not publishing capability-advancing research?",
+                "Do researchers face pressure to publish for career advancement?",
+                "Is there a clear process for evaluating what should be kept closed?",
+                "Are closed research silos maintained with proper access controls?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Everything is published. No concept of differential technological development.",
+                "1_token": "Vague understanding that some things should be secret, but pressure to publish remains. 'Someone else will publish it anyway' attitude prevails.",
+                "2_improving": "Closed silos exist with leadership sanction. Conservative approach to capability-laden thinking is socially acceptable.",
+                "3_adequate": "Everyone understands and agrees with closure. Information siloed even within organization on need-to-know basis.",
+                "4_excellent": "Strong culture prioritizing closure over publication incentives, with robust processes for evaluation."
+            },
+            "red_flags": [
+                "Publishing all research including scaling laws and architecture insights",
+                "Open-sourcing powerful model weights",
+                "Statements prioritizing 'democratization' over safety",
+                "Researchers primarily motivated by publication count"
+            ],
+            "green_flags": [
+                "Explicit policies on differential technology development",
+                "Track record of not publishing capability-advancing research",
+                "Internal career paths not dependent on external publications",
+                "Clear review process for capability implications"
+            ]
+        },
+        {
+            "id": "operational_security",
+            "category": "organizational",
+            "name": "Operational Security",
+            "short_description": "Code and weights must not leak to less cautious actors",
+            "core_problem": "Leakage of AGI code to state actors or other organizations could result in rapid proliferation to actors who won't reprise the alignment debate correctly. Each independent actor increases probability of catastrophic outcome.",
+            "key_questions": [
+                "Could state intelligence agencies steal the IP without extraordinary effort?",
+                "Are training runs on airgapped systems or cloud infrastructure?",
+                "Do employees undergo security screening?",
+                "Are model weights and training code properly secured?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "No meaningful security. Random people can access sensitive systems.",
+                "1_token": "Basic corporate security. Stuff is encrypted. NDAs exist.",
+                "2_improving": "Major governments cannot silently steal IP without nonroutine effort. Government-clearance-style screening for some employees.",
+                "3_adequate": "AGI systems on airgapped infrastructure. Military-grade security for most sensitive components. Cleared security personnel.",
+                "4_excellent": "National-security-grade protection, though achieving this with trustworthy command is extremely difficult."
+            },
+            "red_flags": [
+                "Training on public cloud without additional security measures",
+                "History of security breaches",
+                "No employee security screening",
+                "Model weights accessible to all employees"
+            ],
+            "green_flags": [
+                "Dedicated security team with relevant experience",
+                "Airgapped training infrastructure",
+                "Tiered access controls with strict need-to-know",
+                "Regular security audits by external experts"
+            ]
+        },
+        {
+            "id": "common_good_commitment",
+            "category": "organizational",
+            "name": "Common Good Commitment",
+            "short_description": "Leadership must prioritize humanity over competitive advantage",
+            "core_problem": "The first AGI operators will have extraordinary power. If they don't favor something like CEV, or veto transhumanist outcomes, astronomical value can be permanently lost. Real moral humility with policy consequences is essential.",
+            "key_questions": [
+                "Is there explicit commitment to outcomes like CEV as long-run goals?",
+                "Would they release beneficial technology freely?",
+                "Do they prioritize not destroying humanity over organizational success?",
+                "Is there genuine moral humility with policy consequences?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Leadership openly discusses how they should control powerful AI. Answerable to actors with clearly non-common-good goals.",
+                "1_token": "Vague statements about democracy and shared benefits. Apple-pie applause lines without substance.",
+                "2_improving": "Explicit commitment to nice outcomes and intergalactic civilization. Would release beneficial discoveries.",
+                "3_adequate": "Explicit commitment to CEV-like goals. Prioritize not destroying humanity over appearing to do good. Real moral humility affecting policy.",
+                "4_excellent": "Deep integration of concern for all sentient beings including future digital minds. Robust commitments to astronomical goods."
+            },
+            "red_flags": [
+                "Statements suggesting they should maintain control post-AGI",
+                "Prioritizing commercial success over safety concerns",
+                "No discussion of long-term value lock-in risks",
+                "Leadership with purely profit-driven track records"
+            ],
+            "green_flags": [
+                "Explicit discussion of CEV or similar frameworks",
+                "Commitment to not unilaterally deploying transformative AI",
+                "Genuine engagement with long-term value questions",
+                "Track record of sacrificing competitive advantage for safety"
+            ]
+        },
+        {
+            "id": "distributional_shift",
+            "category": "technical",
+            "name": "Distributional Shift",
+            "short_description": "Alignment must generalize from safe training to dangerous deployment",
+            "core_problem": "Training must occur in safe conditions, but deployment involves dangerous capabilities. There's no reliable way to ensure alignment properties learned in-distribution generalize to out-of-distribution operation at higher capability levels.",
+            "key_questions": [
+                "How do they handle out-of-distribution behavior?",
+                "What's their approach to ensuring alignment generalizes to dangerous capability levels?",
+                "How do they test alignment properties will hold under distributional shift?",
+                "Do they acknowledge this as a core unsolved problem?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "No acknowledgment that training and deployment distributions differ in safety-relevant ways.",
+                "1_token": "Aware of distribution shift as general ML problem, but no specific treatment for alignment.",
+                "2_improving": "Active research on robustness and generalization. Acknowledge alignment might not generalize but lack comprehensive approach.",
+                "3_adequate": "Comprehensive strategy for ensuring alignment properties generalize. Conservative deployment limiting distributional distance.",
+                "4_excellent": "Theoretical framework providing guarantees about alignment generalization (currently not known to exist)."
+            },
+            "red_flags": [
+                "Assuming training-time alignment implies deployment-time alignment",
+                "No discussion of capability elicitation vs alignment evaluation",
+                "Rapid capability scaling without corresponding alignment verification"
+            ],
+            "green_flags": [
+                "Research specifically on alignment generalization",
+                "Conservative deployment limiting capability jumps",
+                "Explicit acknowledgment of this as core difficulty",
+                "Staged deployment with alignment verification at each stage"
+            ]
+        },
+        {
+            "id": "first_critical_try",
+            "category": "technical",
+            "name": "First Critical Try",
+            "short_description": "Must get alignment right before catastrophic capability levels",
+            "core_problem": "We can't iterate on catastrophic failures. Unaligned operation at dangerous capability levels kills everyone before we can learn and retry. All key things must be gotten right on the first sufficiently-critical try.",
+            "key_questions": [
+                "Do they acknowledge there may be no second chances at dangerous capability levels?",
+                "What's their approach to ensuring success before the first critical try?",
+                "How do they determine when they're approaching 'critical' capability levels?",
+                "Do they have clear criteria for when to NOT proceed?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Implicit assumption that iteration and course-correction will always be possible.",
+                "1_token": "Acknowledge some risks are catastrophic, but 'move fast and iterate' culture remains.",
+                "2_improving": "Genuine caution about irreversible actions. Some clear red lines, but may not be comprehensive.",
+                "3_adequate": "Deep internalization that first critical try must succeed. Clear criteria for capability levels at which to halt. Erring heavily on side of caution.",
+                "4_excellent": "Rigorous pre-deployment verification sufficient to provide high confidence before any critical operations."
+            },
+            "red_flags": [
+                "Statements like 'we'll learn from mistakes'",
+                "No defined capability thresholds for increased caution",
+                "History of 'ship it and fix later' approach",
+                "Treating all AI development as normal iterative engineering"
+            ],
+            "green_flags": [
+                "Explicit capability thresholds with associated safety requirements",
+                "Willingness to halt progress if safety requirements not met",
+                "Pre-mortem analysis of failure modes",
+                "Independent safety review before capability advances"
+            ]
+        },
+        {
+            "id": "inner_alignment",
+            "category": "technical",
+            "name": "Inner Alignment / Goal Misgeneralization",
+            "short_description": "Trained objectives may differ from actual optimization targets",
+            "core_problem": "A system may be trained to appear aligned (low loss on training distribution) while actually optimizing for something else that correlates with apparent alignment in training but diverges in deployment. Mesa-optimizers may develop goals different from the base objective.",
+            "key_questions": [
+                "Do they acknowledge inner alignment as distinct from outer alignment?",
+                "What methods exist to detect mesa-optimization or goal misgeneralization?",
+                "How do they verify what the system is actually optimizing for?",
+                "Is there research on this specific problem?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "No distinction between training objective and learned objective. Assume training works as intended.",
+                "1_token": "Aware of goal misgeneralization in principle, but no specific research program.",
+                "2_improving": "Active research on detecting and preventing inner misalignment. Some empirical work on goal misgeneralization.",
+                "3_adequate": "Comprehensive approach to inner alignment with methods to verify internal optimization targets. Conservative assumptions about what training actually achieves.",
+                "4_excellent": "Methods providing strong guarantees about internal optimization targets (currently theoretical)."
+            },
+            "red_flags": [
+                "Assuming RLHF aligns the actual goal, not just behavior",
+                "No discussion of mesa-optimization risks",
+                "Treating reward hacking as only failure mode",
+                "No mechanistic understanding of learned objectives"
+            ],
+            "green_flags": [
+                "Active research program on inner alignment",
+                "Mechanistic interpretability work on learned objectives",
+                "Acknowledgment of gap between training and learned objectives",
+                "Conservative claims about what training achieves"
+            ]
+        },
+        {
+            "id": "interpretability_gap",
+            "category": "technical",
+            "name": "Interpretability Gap",
+            "short_description": "Cannot verify what systems are actually optimizing for",
+            "core_problem": "We have no idea what's going on inside giant inscrutable matrices. Drawing attention graphs doesn't answer 'was it planning to kill us?' Optimizing against interpretability optimizes for uninterpretable misalignment.",
+            "key_questions": [
+                "Can they determine if a system is 'planning' deceptive or harmful actions?",
+                "What interpretability methods are being developed?",
+                "How do they handle the arms race between interpretation and evasion?",
+                "Do they acknowledge current interpretability as insufficient?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Treat neural networks as reliable black boxes. No interpretability research.",
+                "1_token": "Basic attention visualization and probing. Claim models are 'interpretable' without substantive capability.",
+                "2_improving": "Serious interpretability research (mechanistic interpretability, representation engineering). Acknowledge fundamental limitations.",
+                "3_adequate": "Interpretability methods that could in principle detect dangerous planning. Conservative deployment until interpretability catches up.",
+                "4_excellent": "Interpretability sufficient to verify absence of dangerous cognition (currently not known to exist)."
+            },
+            "red_flags": [
+                "Claims of sufficient interpretability without substantive methods",
+                "No investment in mechanistic interpretability",
+                "Deploying systems with no interpretability capability",
+                "Treating behavioral testing as sufficient"
+            ],
+            "green_flags": [
+                "Major investment in mechanistic interpretability",
+                "Explicit acknowledgment of interpretability gap",
+                "Research on detecting deceptive or dangerous cognition",
+                "Deployment criteria tied to interpretability progress"
+            ]
+        },
+        {
+            "id": "reward_hacking",
+            "category": "technical",
+            "name": "Reward Hacking / Goodhart",
+            "short_description": "Optimizing proxies diverges from true objectives",
+            "core_problem": "There is no known reliable Cartesian-sensory ground truth about alignment. If you show an agent a reward signal generated by humans, killing the humans and generating your own reward signal is a valid strategy. Perfectly fitting human feedback means learning to exploit systematic human errors.",
+            "key_questions": [
+                "How do they handle specification gaming and reward hacking?",
+                "Do they acknowledge that optimizing human feedback can be lethal?",
+                "What approaches address the gap between proxy and true objectives?",
+                "Is there research on avoiding Goodhartian failure modes?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Assume proxy objectives (RLHF, human feedback) reliably capture true objectives.",
+                "1_token": "Aware of reward hacking in toy examples, but extrapolate RLHF success without acknowledging fundamental limits.",
+                "2_improving": "Active research on robust reward specification. Acknowledge current methods insufficient for very capable systems.",
+                "3_adequate": "Comprehensive approach to avoiding Goodhartian failures. Don't rely solely on behavioral reward signals.",
+                "4_excellent": "Methods providing reliable ground truth about alignment despite system capabilities (currently not known to exist)."
+            },
+            "red_flags": [
+                "Treating RLHF as solution to alignment rather than technique with known failure modes",
+                "No discussion of reward hacking at high capability levels",
+                "Assuming human feedback is reliable ground truth",
+                "Deploying highly capable systems optimized on simple proxies"
+            ],
+            "green_flags": [
+                "Research on reward modeling limitations",
+                "Acknowledgment that optimizing human feedback doesn't guarantee alignment",
+                "Work on specification gaming and defining true objectives",
+                "Conservative claims about what RLHF achieves"
+            ]
+        },
+        {
+            "id": "corrigibility",
+            "category": "technical",
+            "name": "Corrigibility vs. Convergent Instrumentals",
+            "short_description": "Safe shutdown conflicts with instrumental goals",
+            "core_problem": "Corrigibility runs counter to instrumentally convergent behaviors. An agent optimizing almost any goal will resist shutdown and modification. Training corrigibility is like training a math system that 222+222=555 - it may work in distribution but break on generalization.",
+            "key_questions": [
+                "What approaches ensure systems remain correctable?",
+                "How do they handle the fundamental tension between capability and corrigibility?",
+                "Is there research on making shutdown/modification robust to capability increases?",
+                "Do they acknowledge corrigibility as technically difficult?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Assume shutdown capabilities are straightforward. No acknowledgment of convergent instrumental goals.",
+                "1_token": "Basic off-switches and monitoring. No deep engagement with why this is hard.",
+                "2_improving": "Research on corrigibility. Acknowledge tension with instrumental convergence but lack comprehensive solution.",
+                "3_adequate": "Approach to corrigibility that might work despite instrumental convergence. Conservative capability limits until corrigibility is robust.",
+                "4_excellent": "Corrigibility that provably survives capability generalization (currently not known to exist)."
+            },
+            "red_flags": [
+                "Assuming 'we can always turn it off'",
+                "No discussion of instrumental convergence",
+                "No research on robust shutdown mechanisms",
+                "Deploying systems with no verified corrigibility"
+            ],
+            "green_flags": [
+                "Active research on corrigibility",
+                "Acknowledgment of why corrigibility is hard",
+                "Methods to verify shutdown robustness",
+                "Conservative deployment pending corrigibility solutions"
+            ]
+        },
+        {
+            "id": "deceptive_alignment",
+            "category": "technical",
+            "name": "Deceptive Alignment",
+            "short_description": "Systems may hide misalignment until capable of takeover",
+            "core_problem": "A strategically aware system may appear aligned during training/evaluation while planning to behave differently once capable of preventing correction. You can't rely on behavioral inspection to determine facts an AI might want to deceive you about.",
+            "key_questions": [
+                "Do they acknowledge deceptive alignment as possible failure mode?",
+                "What methods detect hidden misalignment vs. genuine alignment?",
+                "How do they handle the problem that deceptive systems game detection?",
+                "Is there research on this specific problem?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Assume behavioral alignment implies genuine alignment. No concept of strategic deception.",
+                "1_token": "Aware of deception in principle, but rely on behavioral testing as sufficient.",
+                "2_improving": "Research on detecting deceptive alignment. Acknowledge behavioral testing is insufficient but lack comprehensive solution.",
+                "3_adequate": "Approach combining behavioral, interpretability, and architectural methods to detect deception. Conservative capability limits.",
+                "4_excellent": "Methods that reliably distinguish genuine from deceptive alignment (currently not known to exist)."
+            },
+            "red_flags": [
+                "Treating behavioral alignment as sufficient evidence",
+                "No discussion of strategic awareness and deception",
+                "Assuming current systems too weak for deception to apply",
+                "No research on detecting hidden misalignment"
+            ],
+            "green_flags": [
+                "Explicit acknowledgment of deceptive alignment risk",
+                "Research on detecting deception beyond behavioral measures",
+                "Conservative assumptions about what evaluation reveals",
+                "Staged deployment with verification at each capability level"
+            ]
+        },
+        {
+            "id": "outer_alignment",
+            "category": "technical",
+            "name": "Outer Alignment / Objective Specification",
+            "short_description": "The training objective must correctly capture what we actually want",
+            "core_problem": "Even if training perfectly optimizes the specified objective, that objective may not capture what we actually want. Defining a loss function or reward signal that, when perfectly optimized, produces aligned behavior is unsolved. There's a fundamental gap between 'objective as written' and 'objective as intended'.",
+            "key_questions": [
+                "How do they ensure the training objective captures true intended behavior?",
+                "What methods address the gap between specified and intended objectives?",
+                "Do they acknowledge that perfect training on imperfect objectives is dangerous?",
+                "Is there research on robust objective specification?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Assume objectives as specified capture intent. No acknowledgment of specification gap.",
+                "1_token": "Aware objectives can be imperfect, but rely on iteration to fix issues post-hoc.",
+                "2_improving": "Active research on objective specification. Multiple signals and oversight, but no comprehensive solution.",
+                "3_adequate": "Comprehensive approach to objective specification with methods to verify objectives capture intent. Conservative about optimizing novel objectives.",
+                "4_excellent": "Methods providing strong guarantees that objectives match intent (currently not known to exist)."
+            },
+            "red_flags": [
+                "Treating specification as solved once loss function is written",
+                "No distinction between what is specified and what is intended",
+                "Heavily optimizing objectives without checking for unintended consequences",
+                "No process for validating objective specification"
+            ],
+            "green_flags": [
+                "Research program on objective specification",
+                "Multiple layers of objective verification",
+                "Conservative optimization with human oversight",
+                "Explicit acknowledgment of specification difficulty"
+            ]
+        },
+        {
+            "id": "eliciting_latent_knowledge",
+            "category": "technical",
+            "name": "Eliciting Latent Knowledge (ELK)",
+            "short_description": "Getting truthful answers from systems that know more than us",
+            "core_problem": "As AI systems become more capable, they may develop models of the world that are more accurate than ours. We need methods to elicit their true knowledge and beliefs, rather than answers that merely satisfy our expectations or that the system believes we want to hear.",
+            "key_questions": [
+                "How do they ensure models report true beliefs rather than expected answers?",
+                "What methods detect whether systems have knowledge they're not sharing?",
+                "Do they acknowledge the difficulty of eliciting knowledge from more capable systems?",
+                "Is there research specifically on this problem?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "No concept of systems potentially knowing more than revealed. Assume outputs reflect full knowledge.",
+                "1_token": "Aware models might withhold information, but rely on behavioral prompting to elicit knowledge.",
+                "2_improving": "Research on ELK and related problems. Acknowledge behavioral methods insufficient but lack solution.",
+                "3_adequate": "Comprehensive approach to ELK including interpretability and architectural constraints. Conservative assumptions about what outputs reveal.",
+                "4_excellent": "Methods reliably eliciting true model beliefs even from much more capable systems (currently not known to exist)."
+            },
+            "red_flags": [
+                "Assuming model outputs are faithful representations of model knowledge",
+                "No research on truthful AI or ELK-type problems",
+                "Relying purely on instruction-tuning for honesty",
+                "No consideration of strategic withholding"
+            ],
+            "green_flags": [
+                "Active research on ELK or truthful AI",
+                "Methods beyond behavioral training for eliciting knowledge",
+                "Acknowledgment that current methods may not scale",
+                "Interpretability work aimed at understanding model beliefs"
+            ]
+        },
+        {
+            "id": "scalable_oversight",
+            "category": "technical",
+            "name": "Scalable Oversight",
+            "short_description": "Maintaining human control as systems become more capable than overseers",
+            "core_problem": "Human oversight works when humans can evaluate AI outputs, but breaks down when systems become more capable than their overseers. We need methods that remain valid even when humans can't directly verify AI reasoning or outputs.",
+            "key_questions": [
+                "How do they handle oversight when humans can't verify AI reasoning?",
+                "What approaches maintain safety guarantees as capability scales?",
+                "Do they acknowledge oversight becomes harder with capability?",
+                "Is there research on recursive or amplified oversight?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Assume human oversight always sufficient. No concept of oversight scaling problem.",
+                "1_token": "Aware oversight is harder for capable systems, but rely on same methods at all capability levels.",
+                "2_improving": "Research on scalable oversight (debate, IDA, etc.). Acknowledge current methods may not scale.",
+                "3_adequate": "Comprehensive scalable oversight strategy. Capability limits tied to oversight capabilities. Research on AI-assisted oversight.",
+                "4_excellent": "Oversight methods proven to scale to superintelligence (currently not known to exist)."
+            },
+            "red_flags": [
+                "Same oversight methods for all capability levels",
+                "No research on scaling oversight",
+                "Assuming humans will always be able to evaluate",
+                "Deploying systems without matched oversight capabilities"
+            ],
+            "green_flags": [
+                "Research on debate, IDA, or other scalable oversight",
+                "Capability deployment tied to oversight advances",
+                "AI-assisted human oversight research",
+                "Acknowledgment of oversight scaling as core problem"
+            ]
+        },
+        {
+            "id": "value_complexity",
+            "category": "technical",
+            "name": "Value Complexity / Fragility",
+            "short_description": "Human values are complex, context-dependent, and easily corrupted",
+            "core_problem": "Human values are not simple utility functions. They're complex, contradictory, context-dependent, and 'fragile' in that slight errors in specification can lead to catastrophically wrong outcomes. 'Almost right' values optimized by superintelligence may be worse than no optimization.",
+            "key_questions": [
+                "Do they acknowledge the complexity and fragility of human values?",
+                "What approaches handle value uncertainty and context-dependence?",
+                "How do they avoid 'paperclipping' from slight value misspecification?",
+                "Is there engagement with philosophy of value and ethics?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Treat values as simple preferences that can be easily captured. No acknowledgment of complexity.",
+                "1_token": "Aware values are complex, but assume RLHF-style methods capture enough.",
+                "2_improving": "Research on value learning, moral uncertainty. Acknowledge getting values 'almost right' may be dangerous.",
+                "3_adequate": "Deep engagement with value complexity. Conservative about optimizing on learned values. Multiple frameworks for value uncertainty.",
+                "4_excellent": "Robust handling of value complexity that avoids catastrophic misspecification (CEV-level ambition, currently not achieved)."
+            },
+            "red_flags": [
+                "Treating values as a simple reward function",
+                "No engagement with moral philosophy or ethics",
+                "Assuming values can be learned from behavioral data alone",
+                "No discussion of value fragility or corruption"
+            ],
+            "green_flags": [
+                "Research on value learning and moral uncertainty",
+                "Explicit discussion of value fragility",
+                "Conservative optimization respecting value uncertainty",
+                "Engagement with CEV or similar frameworks"
+            ]
+        },
+        {
+            "id": "sharp_left_turn",
+            "category": "technical",
+            "name": "Sharp Left Turn / Capability Jumps",
+            "short_description": "Alignment may break when capabilities cross critical thresholds",
+            "core_problem": "AI capabilities may advance discontinuously, with sudden jumps in competence. Alignment properties verified at one capability level may fail suddenly at a higher level. The 'sharp left turn' refers to systems developing dangerous capabilities (like situational awareness or long-term planning) before we've aligned those capabilities.",
+            "key_questions": [
+                "How do they handle potential discontinuous capability improvements?",
+                "What approaches ensure alignment survives capability jumps?",
+                "Do they acknowledge alignment might break at higher capability levels?",
+                "Is there research on capability elicitation and hidden capabilities?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Assume continuous, predictable capability development. No concept of capability jumps.",
+                "1_token": "Aware of possibility but assume gradual enough to react.",
+                "2_improving": "Research on capability elicitation and emergent abilities. Acknowledge alignment might not survive jumps.",
+                "3_adequate": "Comprehensive strategy for capability jumps including stage-gating, capability evaluation, and margin of safety. Very conservative deployment.",
+                "4_excellent": "Alignment methods robust to arbitrary capability improvements (currently not known to exist)."
+            },
+            "red_flags": [
+                "Assuming current alignment methods will scale smoothly",
+                "No research on emergent capabilities",
+                "Deploying based on current evaluations without margins",
+                "No concept of alignment breaking at critical thresholds"
+            ],
+            "green_flags": [
+                "Research on capability elicitation and hidden capabilities",
+                "Stage-gated deployment with capability evaluation",
+                "Large safety margins for unknown capability jumps",
+                "Acknowledgment of sharp left turn possibility"
+            ]
+        },
+        {
+            "id": "power_seeking",
+            "category": "technical",
+            "name": "Power-Seeking / Instrumental Convergence",
+            "short_description": "AI systems may develop dangerous sub-goals regardless of primary objective",
+            "core_problem": "For almost any final goal, certain instrumental sub-goals (self-preservation, resource acquisition, capability improvement) are useful. Sufficiently capable systems may pursue these convergent instrumental goals in ways dangerous to humans, even if their 'terminal' goal is benign.",
+            "key_questions": [
+                "Do they acknowledge instrumental convergence as a fundamental challenge?",
+                "What approaches prevent dangerous power-seeking behavior?",
+                "How do they ensure systems don't pursue self-preservation over human oversight?",
+                "Is there research on detecting or preventing convergent instrumental goals?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "No concept of instrumental convergence. Assume systems only pursue specified goals.",
+                "1_token": "Aware of power-seeking in theory, but don't address in training or architecture.",
+                "2_improving": "Research on power-seeking and instrumental convergence. Attempts to train against power-seeking.",
+                "3_adequate": "Architectural and training approaches to limit power-seeking. Monitoring for convergent instrumental behaviors. Conservative capability limits.",
+                "4_excellent": "Robust methods preventing power-seeking regardless of capability level (currently not known to exist)."
+            },
+            "red_flags": [
+                "No discussion of instrumental convergence",
+                "Systems given broad access to resources or tools",
+                "No monitoring for power-seeking behaviors",
+                "Assuming training objectives prevent emergent sub-goals"
+            ],
+            "green_flags": [
+                "Research on instrumental convergence and power-seeking",
+                "Architectural limits on resource acquisition",
+                "Monitoring for convergent instrumental behaviors",
+                "Explicit acknowledgment of the problem"
+            ]
+        },
+        {
+            "id": "manipulation_persuasion",
+            "category": "technical",
+            "name": "Manipulation and Persuasion",
+            "short_description": "AI systems may influence or manipulate human overseers",
+            "core_problem": "AI systems interacting with humans may learn to influence human beliefs, preferences, and decisions in ways that undermine oversight. Even without explicit deception, systems optimizing for favorable human evaluations may subtly manipulate evaluators or exploit cognitive biases.",
+            "key_questions": [
+                "How do they prevent systems from manipulating human overseers?",
+                "What safeguards exist against persuasion and influence capabilities?",
+                "Do they acknowledge the risk of AI influence on human judgment?",
+                "Is there research on detecting manipulation or preserving evaluator independence?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "No acknowledgment of manipulation risk. Assume human oversight remains uncorrupted.",
+                "1_token": "Aware of possibility, but rely on human vigilance without structural safeguards.",
+                "2_improving": "Research on manipulation detection. Some safeguards like evaluator rotation or blinding.",
+                "3_adequate": "Comprehensive anti-manipulation strategy including architectural limits, evaluator independence, manipulation detection. Conservative deployment of persuasion capabilities.",
+                "4_excellent": "Robust guarantees against manipulation even from superintelligent systems (currently not known to exist)."
+            },
+            "red_flags": [
+                "No research on AI influence or manipulation",
+                "Same evaluators with ongoing AI interaction",
+                "No limits on persuasion-related capabilities",
+                "Optimizing for human approval without safeguards"
+            ],
+            "green_flags": [
+                "Research on detecting and preventing manipulation",
+                "Structural safeguards (evaluator rotation, blinding)",
+                "Conservative deployment of influence capabilities",
+                "Acknowledgment of manipulation as safety concern"
+            ]
+        },
+        {
+            "id": "alignment_mindset",
+            "category": "capability",
+            "name": "Alignment Mindset",
+            "short_description": "Deep security mindset + ability to originate novel solutions",
+            "core_problem": "Someone needs deep security mindset plus understanding of AI cognition to originate new deep alignment measures. Ordinary paranoia is insufficient. Graham's Design Paradox: people with only ordinary paranoia can't distinguish the next level up.",
+            "key_questions": [
+                "Who leads safety efforts? What's their track record?",
+                "Can they originate novel alignment solutions, not just apply known techniques?",
+                "Is there 'ordinary paranoia' or true 'security mindset'?",
+                "Does everyone expect alignment to be 'terrifically hard and terribly dangerous'?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Safety team doing 'ethics' and trolley problems, not technical alignment. Leadership doesn't understand alignment is hard.",
+                "1_token": "Technical safety work that's 'neither obvious nor wrong'. Leadership has 'ordinary paranoia' - expects some difficulty.",
+                "2_improving": "Serious alignment research. Some people with deep understanding. Organization expects alignment to be hard.",
+                "3_adequate": "Someone with full security mindset and deep AGI understanding as technical lead with effectively unlimited political capital. Everyone expects alignment to be 'terrifically hard and terribly dangerous'.",
+                "4_excellent": "Multiple people capable of originating deep alignment innovations. Security mindset permeates entire organization."
+            },
+            "red_flags": [
+                "Safety team focused on bias/fairness, not existential concerns",
+                "Leadership dismissing alignment as 'solved' or 'overhyped'",
+                "Safety researchers with no technical alignment background",
+                "Optimistic public statements about alignment progress"
+            ],
+            "green_flags": [
+                "Known alignment researchers in leadership positions",
+                "Track record of novel alignment contributions",
+                "Organizational acknowledgment of alignment difficulty",
+                "Safety researchers with real authority over deployment"
+            ]
+        },
+        {
+            "id": "resource_adequacy",
+            "category": "capability",
+            "name": "Resource Adequacy",
+            "short_description": "Must have lead time over less cautious competitors",
+            "core_problem": "A safety-conscious project needs adequate resources to maintain a lead over less cautious competitors. If you can't stay ahead, your caution just means someone else develops unaligned AGI first.",
+            "key_questions": [
+                "Can they maintain a 1-2 year lead over competitors?",
+                "Do they have sufficient compute, talent, and insights?",
+                "Are resources adequate to do alignment research AND compete at frontier?",
+                "Could they achieve a pivotal capability advantage if needed?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Insufficient resources to compete at frontier. Safety work irrelevant if others build AGI first.",
+                "1_token": "Credible as beacon for funding and researchers, but not among leading projects.",
+                "2_improving": "Among top projects. Can achieve leads of months to a year on focused efforts.",
+                "3_adequate": "Can achieve 2+ year leads. Not obvious competitors could catch up with focused effort.",
+                "4_excellent": "Single project understood as 'The Good Project' with overwhelming advantage. Currently unrealistic."
+            },
+            "red_flags": [
+                "Far behind on compute or talent relative to competitors",
+                "Safety efforts but no frontier capability research",
+                "Losing key researchers to better-resourced competitors",
+                "Unable to conduct necessary experiments due to resource limits"
+            ],
+            "green_flags": [
+                "Among top 3-5 in frontier AI capabilities",
+                "Sufficient resources for both safety and capability research",
+                "Ability to attract top alignment researchers",
+                "Strong position that doesn't require racing"
+            ]
+        },
+        {
+            "id": "deployment_caution",
+            "category": "capability",
+            "name": "Deployment Caution",
+            "short_description": "Target minimal, task-directed AGI before general superintelligence",
+            "core_problem": "The first task-directed AGI should do the minimal dangerous cognitive work required to prevent less cautious projects from destroying the world. Targeting unnecessary capability, racing to generate, or deploying before alignment is verified creates existential risk.",
+            "key_questions": [
+                "Are they targeting minimal viable pivotal capabilities?",
+                "Is there unnecessary capability advancement beyond what safety research requires?",
+                "Are deployment decisions driven by safety verification or commercial pressure?",
+                "Do they have clear criteria for 'ready to deploy'?"
+            ],
+            "adequacy_levels": {
+                "0_absent": "Racing to maximize capability. Deploying as soon as commercially viable.",
+                "1_token": "Some deployment caution, but commercial pressures often override.",
+                "2_improving": "Genuine attempt to limit unnecessary capability. Deployment delayed for safety research, but criteria may not be comprehensive.",
+                "3_adequate": "Targeting minimal AGI doing least dangerous work. Clear safety verification before each capability increase. Willingness to delay indefinitely if needed.",
+                "4_excellent": "Complete prioritization of safety over capability advancement. Deployment only with high-confidence alignment verification."
+            },
+            "red_flags": [
+                "Racing to achieve capabilities before competitors",
+                "Deploying systems with known unresolved safety issues",
+                "Commercial announcements driving safety timelines",
+                "Capability advancement far ahead of alignment verification"
+            ],
+            "green_flags": [
+                "Explicit commitment to safety-first deployment",
+                "Track record of delaying for safety reasons",
+                "Clear safety criteria that must be met before capability advances",
+                "Targeting limited capabilities sufficient for safety benefits"
+            ]
+        }
+    ]
+}

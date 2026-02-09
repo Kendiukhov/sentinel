@@ -1,0 +1,278 @@
+{
+    "lab_id": "mistral",
+    "lab_name": "Mistral AI",
+    "evaluation_date": "2026-02-09",
+    "evaluator": "automated_preliminary",
+    "documents_analyzed": [
+        "company_overview.md"
+    ],
+    "overall_score": 0.7,
+    "category_scores": {
+        "organizational_governance": 0.75,
+        "technical_alignment": 0.57,
+        "capability_resource": 1.0
+    },
+    "dimension_scores": {
+        "trustworthy_command": {
+            "score": 1,
+            "confidence": 0.45,
+            "reasoning": "Founders from DeepMind/Meta but no safety governance disclosed.",
+            "evidence": [
+                "experiences at Google DeepMind and Meta"
+            ],
+            "red_flags": [
+                "No safety governance disclosed"
+            ],
+            "green_flags": [
+                "Experienced AI research founders"
+            ],
+            "gaps": [
+                "Safety governance structure"
+            ]
+        },
+        "research_closure": {
+            "score": 0,
+            "confidence": 0.55,
+            "reasoning": "Explicitly open-source mission.",
+            "evidence": [
+                "democratizing artificial intelligence through open-source"
+            ],
+            "red_flags": [
+                "Open release strategy"
+            ],
+            "green_flags": [],
+            "gaps": [
+                "Publication restrictions"
+            ]
+        },
+        "operational_security": {
+            "score": 1,
+            "confidence": 0.4,
+            "reasoning": "No information but presumably some practices exist.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Security practices"
+            ]
+        },
+        "common_good_commitment": {
+            "score": 1,
+            "confidence": 0.5,
+            "reasoning": "Democratization framing but limited existential risk acknowledgment.",
+            "evidence": [
+                "making this cutting-edge technology accessible to all"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Accessibility focus"
+            ],
+            "gaps": [
+                "Existential risk framing"
+            ]
+        },
+        "distributional_shift": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "first_critical_try": {
+            "score": 0,
+            "confidence": 0.35,
+            "reasoning": "Open-source reduces control over first critical deployments.",
+            "evidence": [],
+            "red_flags": [
+                "Open release limits control"
+            ],
+            "green_flags": [],
+            "gaps": [
+                "Irreversibility framework"
+            ]
+        },
+        "inner_alignment": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "outer_alignment": {
+            "score": 1,
+            "confidence": 0.35,
+            "reasoning": "Presumably some alignment work but not documented.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Alignment research"
+            ]
+        },
+        "interpretability_gap": {
+            "score": 0,
+            "confidence": 0.35,
+            "reasoning": "No interpretability research disclosed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Interpretability research"
+            ]
+        },
+        "reward_hacking": {
+            "score": 1,
+            "confidence": 0.35,
+            "reasoning": "Presumably addressed during training but not documented.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Gaming detection"
+            ]
+        },
+        "corrigibility": {
+            "score": 0,
+            "confidence": 0.35,
+            "reasoning": "Open release limits post-deployment control.",
+            "evidence": [],
+            "red_flags": [
+                "Open release limits recall"
+            ],
+            "green_flags": [],
+            "gaps": [
+                "Corrigibility research"
+            ]
+        },
+        "deceptive_alignment": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "eliciting_latent_knowledge": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "scalable_oversight": {
+            "score": 1,
+            "confidence": 0.35,
+            "reasoning": "RLHF presumably used but not documented.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Oversight techniques"
+            ]
+        },
+        "value_complexity": {
+            "score": 0,
+            "confidence": 0.3,
+            "reasoning": "No information available.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "All aspects"
+            ]
+        },
+        "sharp_left_turn": {
+            "score": 1,
+            "confidence": 0.35,
+            "reasoning": "Founders from DeepMind/Meta likely aware but not documented.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Experienced founders"
+            ],
+            "gaps": [
+                "Explicit planning"
+            ]
+        },
+        "power_seeking": {
+            "score": 1,
+            "confidence": 0.35,
+            "reasoning": "Not documented.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Research program"
+            ]
+        },
+        "manipulation_persuasion": {
+            "score": 1,
+            "confidence": 0.35,
+            "reasoning": "Presumably some evaluation but not documented.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Systematic evaluation"
+            ]
+        },
+        "alignment_mindset": {
+            "score": 1,
+            "confidence": 0.45,
+            "reasoning": "DeepMind/Meta alumni but organizational culture unclear.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Experienced founders"
+            ],
+            "gaps": [
+                "Organizational culture disclosure"
+            ]
+        },
+        "resource_adequacy": {
+            "score": 2,
+            "confidence": 0.55,
+            "reasoning": "Well-funded European startup, 200+ team.",
+            "evidence": [
+                "200+ Team members"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Well-funded",
+                "Growing team"
+            ],
+            "gaps": [
+                "Safety resource allocation"
+            ]
+        },
+        "deployment_caution": {
+            "score": 1,
+            "confidence": 0.5,
+            "reasoning": "Open-source releases with limited public safety evaluation.",
+            "evidence": [],
+            "red_flags": [
+                "Open release strategy"
+            ],
+            "green_flags": [],
+            "gaps": [
+                "Deployment framework"
+            ]
+        }
+    },
+    "notes": "LOW CONFIDENCE EVALUATION. Mistral AI has minimal public safety documentation. As a newer lab with open-source focus, their approach differs from US labs. Scores reflect limited public evidence. Lab operates under EU regulations which may provide additional safeguards not captured here."
+}

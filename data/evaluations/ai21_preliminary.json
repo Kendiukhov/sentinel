@@ -1,0 +1,261 @@
+{
+    "lab_id": "ai21",
+    "lab_name": "AI21 Labs",
+    "evaluation_date": "2026-02-09",
+    "evaluator": "preliminary_automated",
+    "documents_analyzed": [
+        "safety_framework.md"
+    ],
+    "overall_score": 1.7,
+    "category_scores": {
+        "organizational_governance": 2.5,
+        "technical_alignment": 1.2,
+        "capability_resource": 1.8
+    },
+    "dimension_scores": {
+        "trustworthy_command": {
+            "score": 3,
+            "confidence": 0.6,
+            "reasoning": "Internal AI Code of Conduct. OECD and G7 alignment. Active governance participation.",
+            "evidence": [
+                "AI Code of Conduct",
+                "OECD task force",
+                "G7 Hiroshima Code"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "International governance alignment",
+                "Code of conduct"
+            ],
+            "gaps": []
+        },
+        "research_closure": {
+            "score": 2,
+            "confidence": 0.4,
+            "reasoning": "No explicit capabilities publication policy.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": [
+                "Publication guidelines"
+            ]
+        },
+        "operational_security": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Data protection mentioned. Azure integration includes security.",
+            "evidence": [
+                "Azure AI integration"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Cloud security integration"
+            ],
+            "gaps": []
+        },
+        "common_good_commitment": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "OECD principles include societal benefit. No explicit pause commitment.",
+            "evidence": [
+                "Societal AI principle"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Societal benefit focus"
+            ],
+            "gaps": [
+                "Pause commitment"
+            ]
+        },
+        "distributional_shift": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "first_critical_try": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not explicitly addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "inner_alignment": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "outer_alignment": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "DPO used for ethical alignment in Jamba 1.5a.",
+            "evidence": [
+                "Direct Preference Optimization",
+                "Post-Post-Training Alignment"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "DPO alignment methods"
+            ],
+            "gaps": []
+        },
+        "interpretability_gap": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Explainable AI mentioned but not interpretability research.",
+            "evidence": [
+                "Explainable AI principle"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Explainability focus"
+            ],
+            "gaps": [
+                "Mechanistic interpretability"
+            ]
+        },
+        "reward_hacking": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "corrigibility": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "deceptive_alignment": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "eliciting_latent_knowledge": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "scalable_oversight": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Human intervention required for public content.",
+            "evidence": [
+                "Human intervention requirement"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Human-in-the-loop"
+            ],
+            "gaps": []
+        },
+        "value_complexity": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed beyond OECD principles.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "sharp_left_turn": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "power_seeking": {
+            "score": 1,
+            "confidence": 0.3,
+            "reasoning": "Not addressed.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [],
+            "gaps": []
+        },
+        "manipulation_persuasion": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Misinformation prohibition.",
+            "evidence": [
+                "Misinformation counteraction"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Anti-misinformation focus"
+            ],
+            "gaps": []
+        },
+        "alignment_mindset": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Progressive safety improvements in Jamba line. External safety partnership.",
+            "evidence": [
+                "Enkrypt AI partnership",
+                "Safety evolution across versions"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Iterative safety improvement",
+                "Safety partnerships"
+            ],
+            "gaps": []
+        },
+        "resource_adequacy": {
+            "score": 2,
+            "confidence": 0.5,
+            "reasoning": "Established company with enterprise focus.",
+            "evidence": [],
+            "red_flags": [],
+            "green_flags": [
+                "Established funding"
+            ],
+            "gaps": [
+                "Safety resource allocation"
+            ]
+        },
+        "deployment_caution": {
+            "score": 3,
+            "confidence": 0.6,
+            "reasoning": "Clear prohibited uses. Refusal strategies in latest models.",
+            "evidence": [
+                "Usage guidelines",
+                "Refusal strategies"
+            ],
+            "red_flags": [],
+            "green_flags": [
+                "Clear prohibited uses",
+                "Refusal mechanisms"
+            ],
+            "gaps": []
+        }
+    },
+    "notes": "AI21 Labs shows strong alignment with international governance frameworks (OECD, G7). Progressive safety improvements in the Jamba model line with DPO alignment. Limited alignment research focus compared to technical alignment leaders. Enterprise orientation with clear usage guidelines."
+}
